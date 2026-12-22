@@ -18,6 +18,7 @@ public class Voies {
     private static final String SABREUR = "modkatana_sabreur";
 
     private static final String BOUSSOLE = "modkatana_boussole";
+    private static final String MEDAILLON = "modkatana_medaillon";
 
     public static boolean estChevalier(Player player) {
         return player.getTags().contains(CHEVALIER);
@@ -37,6 +38,8 @@ public class Voies {
             ServerPlayer player = handler.player;
             if (aChoisi(player)) {
                 donnerBoussole(player);
+                // chevaliers d'avant le médaillon : ils en reçoivent un vide
+                if (estChevalier(player) && player.addTag(MEDAILLON)) donner(player, ModContent.MEDAILLON);
                 return;
             }
             player.sendSystemMessage(Component.literal("Les météorites sont tombées. Choisis ta voie :"));
@@ -56,6 +59,7 @@ public class Voies {
             if (estChevalier(ancien)) nouveau.addTag(CHEVALIER);
             if (estSabreur(ancien)) nouveau.addTag(SABREUR);
             if (ancien.getTags().contains(BOUSSOLE)) nouveau.addTag(BOUSSOLE);
+            if (ancien.getTags().contains(MEDAILLON)) nouveau.addTag(MEDAILLON);
         });
     }
 
@@ -71,11 +75,14 @@ public class Voies {
         }
         player.addTag(chevalier ? CHEVALIER : SABREUR);
         if (chevalier) {
-            donner(player, ModContent.CASQUE);
-            donner(player, ModContent.PLASTRON);
-            donner(player, ModContent.JAMBIERES);
-            donner(player, ModContent.BOTTES);
-            player.sendSystemMessage(Component.literal("Porte l'armure complète et appuie sur R pour rugir."));
+            ItemStack medaillon = new ItemStack(ModContent.MEDAILLON);
+            MedaillonItem.remplir(medaillon, java.util.List.of(new ItemStack(ModContent.CASQUE),
+                    new ItemStack(ModContent.PLASTRON), new ItemStack(ModContent.JAMBIERES),
+                    new ItemStack(ModContent.BOTTES)));
+            if (!player.getInventory().add(medaillon)) player.drop(medaillon, false);
+            player.addTag(MEDAILLON);
+            player.sendSystemMessage(Component.literal(
+                    "G active le médaillon. Combats pour embraser ton cosmos, puis rugis avec ta touche technique."));
         } else {
             donner(player, ModContent.KATANA);
             player.sendSystemMessage(Component.literal("Frappe pour éveiller ta lame. Clic droit dès le palier 1."));

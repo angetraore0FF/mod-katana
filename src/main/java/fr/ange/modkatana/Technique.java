@@ -51,15 +51,21 @@ public record Technique() implements CustomPacketPayload {
             return;
         }
 
+        int cosmos = Energies.cosmos(player);
+        if (cosmos < 40) {
+            player.displayClientMessage(Component.literal("Cosmos insuffisant (40 requis)"), true);
+            return;
+        }
         for (LivingEntity cible : player.level().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(6), e -> e != player && !(e instanceof Player))) {
-            cible.hurt(player.damageSources().playerAttack(player), 10.0F);
+            cible.hurt(player.damageSources().playerAttack(player), 10.0F + cosmos * 0.1F);
             cible.knockback(1.6, player.getX() - cible.getX(), player.getZ() - cible.getZ());
         }
+        Energies.fixerCosmos(player, cosmos - 40);
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, 0));
         player.serverLevel().sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1, player.getZ(),
                 150, 2.5, 0.8, 2.5, 0.05);
         player.level().playSound(null, player.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.PLAYERS, 1.0F, 1.2F);
-        player.getCooldowns().addCooldown(ModContent.PLASTRON, 300);
+        player.getCooldowns().addCooldown(ModContent.PLASTRON, 100);
     }
 }

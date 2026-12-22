@@ -60,7 +60,14 @@ for _ in range(14):
 sauver(m, A / "textures/block/minerai_meteorite.png")
 
 # Modèles
-objets = ["metal_meteorite", "eclat_gardien", "rune_feu", "rune_givre", "appel_etoile",
+img = vide(); d = ImageDraw.Draw(img)
+d.line([(3, 0), (7, 5)], fill=(200, 208, 228, 255)); d.line([(12, 0), (8, 5)], fill=(200, 208, 228, 255))
+d.ellipse([3, 4, 12, 14], fill=(38, 50, 105, 255), outline=(200, 208, 228, 255))
+d.polygon([(8, 6), (10, 9), (8, 12), (6, 9)], fill=(255, 168, 40, 255))
+d.point((7, 8), fill=(255, 250, 220, 255))
+sauver(img, A / "textures/item/medaillon_lion.png")
+
+objets = ["medaillon_lion", "metal_meteorite", "eclat_gardien", "rune_feu", "rune_givre", "appel_etoile",
           "casque_lion", "plastron_lion", "jambieres_lion", "bottes_lion"]
 for n in objets:
     ecrire(A / f"models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"modkatana:item/{n}"}})
@@ -69,7 +76,7 @@ ecrire(A / "models/block/minerai_meteorite.json",
 ecrire(A / "models/item/minerai_meteorite.json", {"parent": "modkatana:block/minerai_meteorite"})
 ecrire(A / "blockstates/minerai_meteorite.json", {"variants": {"": {"model": "modkatana:block/minerai_meteorite"}}})
 
-noms = {"item.modkatana.metal_meteorite": "Métal de météorite", "item.modkatana.eclat_gardien": "Éclat de gardien",
+noms = {"item.modkatana.metal_meteorite": "Métal de météorite", "item.modkatana.medaillon_lion": "Médaillon du Lion", "key.modkatana.medaillon": "Activer le médaillon", "item.modkatana.eclat_gardien": "Éclat de gardien",
         "item.modkatana.rune_feu": "Rune de feu", "item.modkatana.rune_givre": "Rune de givre",
         "item.modkatana.appel_etoile": "Appel de l'étoile", "item.modkatana.boussole_stellaire": "Boussole stellaire", "item.modkatana.boussole_forge": "Boussole de la forge", "item.modkatana.katana_meteorite": "Katana météorique",
         "item.modkatana.casque_lion": "Casque du Lion", "item.modkatana.plastron_lion": "Plastron du Lion",
@@ -97,6 +104,7 @@ forme("rune_feu", [" B ", "BMB", " B "], {"M": M, "B": "minecraft:blaze_powder"}
 forme("rune_givre", [" B ", "BMB", " B "], {"M": M, "B": "minecraft:snowball"})
 forme("boussole_stellaire", [" M ", "MRM", " M "], {"M": "minecraft:iron_ingot", "R": M})
 forme("appel_etoile", [" I ", "IDI", " I "], {"I": "minecraft:iron_ingot", "D": "minecraft:diamond"})
+forme("medaillon_lion", [" G ", "GMG", " G "], {"G": "minecraft:gold_ingot", "M": M})
 forme("casque_lion", ["MMM", "M M"], {"M": M})
 forme("plastron_lion", ["M M", "MMM", "MMM"], {"M": M})
 forme("jambieres_lion", ["MMM", "M M", "M M"], {"M": M})

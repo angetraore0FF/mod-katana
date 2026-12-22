@@ -32,6 +32,7 @@ public class ModKatanaClient implements ClientModInitializer {
         });
         Modeles.register();
         Armure.register();
+        Interface.register();
 
         for (Item boussole : new Item[] {ModContent.BOUSSOLE, ModContent.BOUSSOLE_FORGE}) {
             ItemProperties.register(boussole, ModKatana.id("angle"),

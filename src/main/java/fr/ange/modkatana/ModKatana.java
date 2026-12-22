@@ -14,7 +14,10 @@ public class ModKatana implements ModInitializer {
     public void onInitialize() {
         ModContent.register();
         Voies.register();
+        Transformation.declarerPaquets();
         Technique.register();
+        Transformation.register();
+        Energies.register();
         Cratere.register();
     }
 }

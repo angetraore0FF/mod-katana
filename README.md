@@ -10,7 +10,9 @@ Mod d'aventure pour Minecraft Java 1.21.1 (Fabric + Fabric API).
 
 ## Jouer
 - À la première connexion, cliquer sur une voie dans le chat (ouvrir le chat avec T).
-- **Chevalier du Lion** : porter l'armure complète, touche R pour le rugissement.
+- **Chevalier du Lion** : touche G pour revêtir ou ranger l'armure du médaillon. Armure complète, touche R :
+  rugissement (40 de cosmos). Le cosmos monte au combat, deux fois plus vite à faible vie.
+- Le katana dépense 40 de mana par onde. Le mana se régénère seul.
 - **Porteur du katana** : frapper pour gagner de l'énergie (paliers à 20, 60, 150). Clic droit pour libérer l'onde.
 - **Boussole stellaire** : elle pointe vers le cratère du monde et brille à l'approche. Clic droit pour la distance.
 - Le gardien vaincu laisse un coffre avec la **boussole de la forge**, qui mène au forgeron.

@@ -7,6 +7,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -90,7 +91,12 @@ public class KatanaItem extends SwordItem {
         if (!Voies.estSabreur(player) || palier == 0) {
             return InteractionResultHolder.pass(stack);
         }
-        if (level instanceof ServerLevel server) {
+        if (level instanceof ServerLevel server && player instanceof ServerPlayer joueur) {
+            if (Energies.mana(joueur) < 40) {
+                player.displayClientMessage(Component.literal("Mana insuffisant (40 requis)"), true);
+                return InteractionResultHolder.fail(stack);
+            }
+            Energies.depenserMana(joueur, 40);
             double rayon = 3.0 + palier;
             float degats = 4.0F + palier * 3.0F + rarete(stack) * 3.0F;
             for (LivingEntity cible : level.getEntitiesOfClass(LivingEntity.class,
@@ -102,7 +108,7 @@ public class KatanaItem extends SwordItem {
             server.sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX(), player.getY() + 1, player.getZ(),
                     20, rayon / 2, 0.3, rayon / 2, 0);
             level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.7F);
-            player.getCooldowns().addCooldown(this, 200);
+            player.getCooldowns().addCooldown(this, 60);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
