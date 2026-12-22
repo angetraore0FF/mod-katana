@@ -24,6 +24,9 @@ def katana(acier, garde, tresse):
         y = 19 - i - round(math.sin(i / 18 * math.pi) * 1.4)
         px(x - 1, y, contour); px(x, y, teinte(acier, -55)); px(x + 1, y, acier)
         px(x + 1, y + 1, contour)
+        suivant = 19 - (i + 1) - round(math.sin((i + 1) / 18 * math.pi) * 1.4)
+        if i < 18 and y - suivant > 1:  # comble le saut de la courbe
+            px(x + 1, y - 1, acier); px(x, y - 1, teinte(acier, -55))
     px(31, 1, acier)
     px(11, 20, garde); px(12, 20, teinte(garde, 30))  # bague
     for x, y in [(9, 19), (10, 19), (9, 20), (10, 20), (10, 21), (11, 21), (11, 22), (12, 22), (12, 21)]:
