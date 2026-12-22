@@ -48,19 +48,6 @@ d.polygon([(8, 0), (10, 6), (15, 8), (10, 10), (8, 15), (6, 10), (1, 8), (6, 6)]
 d.point((8, 8), fill=(255, 255, 255, 255))
 sauver(img, A / "textures/item/appel_etoile.png")
 
-OR, BORD, ROUGE = (225, 170, 45, 255), (110, 70, 15, 255), (170, 35, 30, 255)
-def piece(nom, formes):
-    img = vide(); d = ImageDraw.Draw(img)
-    for f in formes:
-        d.rectangle(f, fill=OR, outline=BORD)
-    d.point((8, 6), fill=ROUGE)
-    sauver(img, A / f"textures/item/{nom}.png")
-
-piece("casque_lion", [[3, 3, 12, 8], [3, 8, 5, 12], [10, 8, 12, 12]])
-piece("plastron_lion", [[1, 2, 5, 7], [10, 2, 14, 7], [4, 4, 11, 13]])
-piece("jambieres_lion", [[3, 2, 12, 5], [3, 5, 6, 14], [9, 5, 12, 14]])
-piece("bottes_lion", [[2, 7, 6, 13], [9, 7, 13, 13]])
-
 # Armure portée
 for couche in (1, 2):
     sauver(bruit(64, 32, (215, 160, 40)), A / f"textures/models/armor/lion_layer_{couche}.png")
