@@ -33,7 +33,12 @@ public record Technique() implements CustomPacketPayload {
     }
 
     private static void rugir(ServerPlayer player) {
-        if (!Voies.estChevalier(player) || player.isSpectator()) return;
+        if (player.isSpectator()) return;
+        if (!Voies.estChevalier(player)) {
+            player.displayClientMessage(Component.literal(
+                    "Tu n'as pas choisi la voie du chevalier (tape /voie chevalier)"), true);
+            return;
+        }
         if (!player.getItemBySlot(EquipmentSlot.HEAD).is(ModContent.CASQUE)
                 || !player.getItemBySlot(EquipmentSlot.CHEST).is(ModContent.PLASTRON)
                 || !player.getItemBySlot(EquipmentSlot.LEGS).is(ModContent.JAMBIERES)
@@ -41,7 +46,10 @@ public record Technique() implements CustomPacketPayload {
             player.displayClientMessage(Component.literal("Il te faut l'armure du Lion complète"), true);
             return;
         }
-        if (player.getCooldowns().isOnCooldown(ModContent.PLASTRON)) return;
+        if (player.getCooldowns().isOnCooldown(ModContent.PLASTRON)) {
+            player.displayClientMessage(Component.literal("Le rugissement se recharge"), true);
+            return;
+        }
 
         for (LivingEntity cible : player.level().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(6), e -> e != player && !(e instanceof Player))) {
