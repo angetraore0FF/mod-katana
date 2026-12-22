@@ -13,36 +13,30 @@ def ecrire(chemin, contenu):
 def teinte(c, d):
     return tuple(max(0, min(255, v + d)) for v in c[:3]) + (255,)
 
-# --- Katana 32x32, une variante par rareté ---
-def katana(tranchant, dos, garde, tresse):
+# --- Katana 32x32 : forme traditionnelle sobre, la rareté se lit aux détails ---
+def katana(acier, garde, tresse):
     img = Image.new("RGBA", (32, 32), T)
-    contour = (20, 16, 28, 255)
+    contour = (18, 16, 20, 255)
     def px(x, y, c):
         if 0 <= x < 32 and 0 <= y < 32: img.putpixel((x, y), c)
-    # lame courbe
-    for i in range(0, 20):
-        t = i / 19
-        x = 11 + i
-        y = 20 - i - round(math.sin(t * math.pi) * 2.2)
-        px(x - 1, y - 1, contour) if i < 18 else None
-        px(x, y - 1, dos); px(x, y, teinte(dos, 30)); px(x + 1, y, tranchant)
-        px(x + 1, y + 1, contour) if i < 18 else None
-    px(31, 0, tranchant)
-    # garde
-    for x, y in [(7, 19), (8, 20), (9, 21), (10, 22), (11, 23), (12, 24)]:
-        px(x, y, garde); px(x + 1, y, teinte(garde, -60))
-    # poignée tressée
-    for i in range(8):
-        x, y = 8 - i, 23 + i
-        px(x, y, tresse if i % 2 else contour)
-        px(x + 1, y, tresse if not i % 2 else contour)
+    for i in range(19):  # lame fine, légèrement courbe
+        x = 12 + i
+        y = 19 - i - round(math.sin(i / 18 * math.pi) * 1.4)
+        px(x - 1, y, contour); px(x, y, teinte(acier, -55)); px(x + 1, y, acier)
         px(x + 1, y + 1, contour)
-    px(0, 31, garde); px(1, 31, garde); px(0, 30, garde)
+    px(31, 1, acier)
+    px(11, 20, garde); px(12, 20, teinte(garde, 30))  # bague
+    for x, y in [(9, 19), (10, 19), (9, 20), (10, 20), (10, 21), (11, 21), (11, 22), (12, 22), (12, 21)]:
+        px(x, y, garde)  # petite garde ronde
+    for i in range(9):  # longue poignée tressée
+        x, y = 9 - i, 22 + i
+        px(x, y, contour); px(x + 1, y, tresse if i % 3 else (215, 205, 180, 255)); px(x + 1, y + 1, contour)
+    px(0, 31, garde); px(1, 31, garde)
     return img
 
-variantes = [("katana_meteorite", (225, 238, 255, 255), (105, 130, 180, 255), (200, 170, 90, 255), (55, 60, 110, 255)),
-             ("katana_rare", (190, 250, 255, 255), (35, 140, 200, 255), (210, 215, 230, 255), (20, 90, 120, 255)),
-             ("katana_legendaire", (255, 240, 180, 255), (230, 105, 35, 255), (255, 200, 40, 255), (130, 20, 30, 255))]
+variantes = [("katana_meteorite", (205, 212, 220, 255), (70, 62, 55, 255), (38, 36, 44, 255)),
+             ("katana_rare", (185, 215, 240, 255), (130, 140, 155, 255), (28, 48, 80, 255)),
+             ("katana_legendaire", (240, 228, 200, 255), (180, 140, 55, 255), (95, 22, 28, 255))]
 for nom, *couleurs in variantes:
     katana(*couleurs).save(A / f"textures/item/{nom}.png")
 
