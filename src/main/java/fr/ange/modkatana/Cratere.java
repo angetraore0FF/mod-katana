@@ -25,6 +25,10 @@ public class Cratere extends SavedData {
     private int x;
     private int z;
     private boolean construit;
+    private int forgeX;
+    private int forgeZ;
+    private boolean forgePlacee;
+    private boolean forgeConstruite;
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(Cratere::surveiller);
@@ -32,8 +36,33 @@ public class Cratere extends SavedData {
 
     public static Cratere get(MinecraftServer server) {
         ServerLevel monde = server.overworld();
-        return monde.getDataStorage().computeIfAbsent(
+        Cratere cratere = monde.getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(() -> choisir(monde), Cratere::lire, null), "modkatana_cratere");
+        if (!cratere.forgePlacee) {
+            BlockPos forge = terreAuHasard(monde, new BlockPos(cratere.x, 64, cratere.z), 200);
+            cratere.forgeX = forge.getX();
+            cratere.forgeZ = forge.getZ();
+            cratere.forgePlacee = true;
+            cratere.setDirty();
+        }
+        return cratere;
+    }
+
+    public BlockPos positionForge() {
+        return new BlockPos(forgeX, 64, forgeZ);
+    }
+
+    /** Un point sur la terre ferme, entre distance et distance + 150 blocs du départ. */
+    private static BlockPos terreAuHasard(ServerLevel monde, BlockPos depart, int distance) {
+        BlockPos point = depart;
+        for (int essai = 0; essai < 32; essai++) {
+            double angle = monde.random.nextDouble() * Math.PI * 2;
+            int rayon = distance + monde.random.nextInt(150);
+            point = depart.offset((int) (Math.cos(angle) * rayon), 0, (int) (Math.sin(angle) * rayon));
+            var biome = monde.getBiome(point);
+            if (!biome.is(BiomeTags.IS_OCEAN) && !biome.is(BiomeTags.IS_RIVER)) break;
+        }
+        return point;
     }
 
     public BlockPos position() {
@@ -42,15 +71,9 @@ public class Cratere extends SavedData {
 
     private static Cratere choisir(ServerLevel monde) {
         Cratere cratere = new Cratere();
-        BlockPos depart = monde.getSharedSpawnPos();
-        for (int essai = 0; essai < 32; essai++) {
-            double angle = monde.random.nextDouble() * Math.PI * 2;
-            int distance = 250 + monde.random.nextInt(150);
-            cratere.x = depart.getX() + (int) (Math.cos(angle) * distance);
-            cratere.z = depart.getZ() + (int) (Math.sin(angle) * distance);
-            var biome = monde.getBiome(new BlockPos(cratere.x, 64, cratere.z));
-            if (!biome.is(BiomeTags.IS_OCEAN) && !biome.is(BiomeTags.IS_RIVER)) break;
-        }
+        BlockPos point = terreAuHasard(monde, monde.getSharedSpawnPos().atY(64), 250);
+        cratere.x = point.getX();
+        cratere.z = point.getZ();
         cratere.setDirty();
         return cratere;
     }
@@ -60,6 +83,10 @@ public class Cratere extends SavedData {
         cratere.x = tag.getInt("x");
         cratere.z = tag.getInt("z");
         cratere.construit = tag.getBoolean("construit");
+        cratere.forgeX = tag.getInt("forgeX");
+        cratere.forgeZ = tag.getInt("forgeZ");
+        cratere.forgePlacee = tag.getBoolean("forgePlacee");
+        cratere.forgeConstruite = tag.getBoolean("forgeConstruite");
         return cratere;
     }
 
@@ -68,24 +95,63 @@ public class Cratere extends SavedData {
         tag.putInt("x", x);
         tag.putInt("z", z);
         tag.putBoolean("construit", construit);
+        tag.putInt("forgeX", forgeX);
+        tag.putInt("forgeZ", forgeZ);
+        tag.putBoolean("forgePlacee", forgePlacee);
+        tag.putBoolean("forgeConstruite", forgeConstruite);
         return tag;
     }
 
     private static void surveiller(MinecraftServer server) {
         if (server.getTickCount() % 20 != 0) return;
         Cratere cratere = get(server);
-        if (cratere.construit) return;
+        if (cratere.construit && cratere.forgeConstruite) return;
         ServerLevel monde = server.overworld();
-        for (ServerPlayer joueur : monde.players()) {
-            double dx = joueur.getX() - cratere.x;
-            double dz = joueur.getZ() - cratere.z;
-            if (dx * dx + dz * dz > 96 * 96 || !chargee(monde, cratere.x, cratere.z)) continue;
+        if (!cratere.construit && joueurProche(monde, cratere.x, cratere.z)) {
             int y = monde.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cratere.x, cratere.z);
             generer(monde, new BlockPos(cratere.x, y - 1, cratere.z));
             cratere.construit = true;
             cratere.setDirty();
-            return;
         }
+        if (!cratere.forgeConstruite && joueurProche(monde, cratere.forgeX, cratere.forgeZ)) {
+            int y = monde.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cratere.forgeX, cratere.forgeZ);
+            batirForge(monde, new BlockPos(cratere.forgeX, y, cratere.forgeZ));
+            cratere.forgeConstruite = true;
+            cratere.setDirty();
+        }
+    }
+
+    private static boolean joueurProche(ServerLevel monde, int x, int z) {
+        for (ServerPlayer joueur : monde.players()) {
+            double dx = joueur.getX() - x;
+            double dz = joueur.getZ() - z;
+            if (dx * dx + dz * dz <= 96 * 96) return chargee(monde, x, z);
+        }
+        return false;
+    }
+
+    /** Petite forge à ciel ouvert. pos est le premier bloc d'air au-dessus du sol. */
+    private static void batirForge(ServerLevel monde, BlockPos pos) {
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                poser(monde, pos.offset(dx, -1, dz), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+                for (int dy = 0; dy <= 4; dy++) {
+                    poser(monde, pos.offset(dx, dy, dz), Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+        for (int dx : new int[] {-3, 3}) {
+            for (int dz : new int[] {-3, 3}) {
+                for (int dy = 0; dy <= 2; dy++) {
+                    poser(monde, pos.offset(dx, dy, dz), Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
+                }
+                poser(monde, pos.offset(dx, 3, dz), Blocks.SOUL_LANTERN.defaultBlockState());
+            }
+        }
+        poser(monde, pos.offset(2, 0, 0), Blocks.ANVIL.defaultBlockState());
+        poser(monde, pos.offset(2, 0, 1), Blocks.BLAST_FURNACE.defaultBlockState());
+        poser(monde, pos.offset(2, 0, -1), Blocks.SMITHING_TABLE.defaultBlockState());
+        invoquer(monde, ModContent.FORGERON.create(monde), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
     }
 
     private static boolean chargee(ServerLevel monde, int x, int z) {
@@ -98,7 +164,7 @@ public class Cratere extends SavedData {
         return true;
     }
 
-    /** Creuse le cratère, pose le rocher météorique, la forge, le gardien et le forgeron. */
+    /** Creuse le cratère, pose le rocher météorique et le gardien. */
     public static void generer(ServerLevel monde, BlockPos centre) {
         for (int dx = -RAYON - 1; dx <= RAYON + 1; dx++) {
             for (int dz = -RAYON - 1; dz <= RAYON + 1; dz++) {
@@ -138,13 +204,6 @@ public class Cratere extends SavedData {
         invoquer(monde, ModContent.GARDIEN.create(monde), centre.getX() + 0.5,
                 centre.getY() - PROFONDEUR + 1, centre.getZ() - 1.5);
 
-        int fx = centre.getX() - RAYON - 4;
-        int fz = centre.getZ();
-        int fy = monde.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, fx, fz);
-        poser(monde, new BlockPos(fx, fy, fz + 1), Blocks.ANVIL.defaultBlockState());
-        poser(monde, new BlockPos(fx, fy, fz - 1), Blocks.BLAST_FURNACE.defaultBlockState());
-        poser(monde, new BlockPos(fx - 1, fy, fz + 1), Blocks.SOUL_LANTERN.defaultBlockState());
-        invoquer(monde, ModContent.FORGERON.create(monde), fx + 0.5, fy, fz + 0.5);
     }
 
     private static void invoquer(ServerLevel monde, Mob mob, double x, double y, double z) {

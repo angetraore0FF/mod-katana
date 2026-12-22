@@ -12,7 +12,8 @@ Mod d'aventure pour Minecraft Java 1.21.1 (Fabric + Fabric API).
 - À la première connexion, cliquer sur une voie dans le chat (ouvrir le chat avec T).
 - **Chevalier du Lion** : porter l'armure complète, touche R pour le rugissement.
 - **Porteur du katana** : frapper pour gagner de l'énergie (paliers à 20, 60, 150). Clic droit pour libérer l'onde.
-- **Boussole stellaire** : elle pointe vers le cratère du monde. Clic droit pour la distance.
+- **Boussole stellaire** : elle pointe vers le cratère du monde et brille à l'approche. Clic droit pour la distance.
+- Le gardien vaincu laisse un coffre avec la **boussole de la forge**, qui mène au forgeron.
 - **Appel de l'étoile** (à fabriquer) : fait tomber une nouvelle météorite.
   À utiliser loin de tes constructions.
 - **Runes** : rune dans une main, katana dans l'autre, clic droit. Deux runes maximum.

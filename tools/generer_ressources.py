@@ -84,7 +84,7 @@ ecrire(A / "blockstates/minerai_meteorite.json", {"variants": {"": {"model": "mo
 
 noms = {"item.modkatana.metal_meteorite": "Métal de météorite", "item.modkatana.eclat_gardien": "Éclat de gardien",
         "item.modkatana.rune_feu": "Rune de feu", "item.modkatana.rune_givre": "Rune de givre",
-        "item.modkatana.appel_etoile": "Appel de l'étoile", "item.modkatana.boussole_stellaire": "Boussole stellaire", "item.modkatana.katana_meteorite": "Katana météorique",
+        "item.modkatana.appel_etoile": "Appel de l'étoile", "item.modkatana.boussole_stellaire": "Boussole stellaire", "item.modkatana.boussole_forge": "Boussole de la forge", "item.modkatana.katana_meteorite": "Katana météorique",
         "item.modkatana.casque_lion": "Casque du Lion", "item.modkatana.plastron_lion": "Plastron du Lion",
         "item.modkatana.jambieres_lion": "Jambières du Lion", "item.modkatana.bottes_lion": "Bottes du Lion",
         "block.modkatana.minerai_meteorite": "Minerai de météorite", "entity.modkatana.forgeron": "Forgeron des étoiles",

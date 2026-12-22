@@ -15,17 +15,38 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.level.Level;
 
-/** Pointe vers le cratère. Clic droit : distance restante. */
+/** Pointe vers le cratère ou vers la forge, et brille à l'approche. Clic droit : distance. */
 public class BoussoleItem extends Item {
-    public BoussoleItem(Properties properties) {
+    private final boolean forge;
+
+    public BoussoleItem(boolean forge, Properties properties) {
         super(properties);
+        this.forge = forge;
+    }
+
+    private BlockPos cible(ServerLevel monde) {
+        Cratere cratere = Cratere.get(monde.getServer());
+        return forge ? cratere.positionForge() : cratere.position();
+    }
+
+    /** 0 (loin) à 3 (tout près). */
+    public static int proximite(double distance) {
+        return distance > 200 ? 0 : distance > 100 ? 1 : distance > 40 ? 2 : 3;
     }
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level instanceof ServerLevel server && !stack.has(DataComponents.LODESTONE_TRACKER)) {
-            GlobalPos cible = GlobalPos.of(Level.OVERWORLD, Cratere.get(server.getServer()).position());
-            stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(cible), false));
+        if (!(level instanceof ServerLevel server)) return;
+        BlockPos cible = cible(server);
+        if (!stack.has(DataComponents.LODESTONE_TRACKER)) {
+            stack.set(DataComponents.LODESTONE_TRACKER,
+                    new LodestoneTracker(Optional.of(GlobalPos.of(Level.OVERWORLD, cible)), false));
+        }
+        boolean tresProche = level.dimension() == Level.OVERWORLD
+                && proximite(Math.hypot(entity.getX() - cible.getX(), entity.getZ() - cible.getZ())) == 3;
+        if (tresProche != stack.has(DataComponents.ENCHANTMENT_GLINT_OVERRIDE)) {
+            if (tresProche) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+            else stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
         }
     }
 
@@ -35,9 +56,9 @@ public class BoussoleItem extends Item {
         if (level instanceof ServerLevel server) {
             String message = "L'étoile ne se lit qu'à la surface";
             if (level.dimension() == Level.OVERWORLD) {
-                BlockPos cible = Cratere.get(server.getServer()).position();
+                BlockPos cible = cible(server);
                 double distance = Math.hypot(player.getX() - cible.getX(), player.getZ() - cible.getZ());
-                message = "Cratère à " + (int) distance + " blocs";
+                message = (forge ? "Forge à " : "Cratère à ") + (int) distance + " blocs";
             }
             player.displayClientMessage(Component.literal(message), true);
         }

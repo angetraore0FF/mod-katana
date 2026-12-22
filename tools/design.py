@@ -61,28 +61,41 @@ base["overrides"] = [{"predicate": {"modkatana:rarete": 0.5}, "model": "modkatan
                      {"predicate": {"modkatana:rarete": 1.0}, "model": "modkatana:item/katana_legendaire"}]
 ecrire(A / "models/item/katana_meteorite.json", base)
 
-# --- Boussole stellaire : 32 orientations ---
-for i in range(32):
+# --- Boussoles : 32 orientations x 4 niveaux d'éclat ---
+def boussole_image(i, niveau, aiguille, fond, lumiere):
     img = Image.new("RGBA", (16, 16), T); d = ImageDraw.Draw(img)
-    d.ellipse([1, 1, 14, 14], fill=(35, 30, 60, 255), outline=(215, 180, 80, 255))
-    for p in [(4, 4), (11, 5), (5, 11), (10, 11)]:
-        d.point(p, fill=(140, 150, 210, 255))
+    f = tuple(int(a + (b - a) * niveau / 3) for a, b in zip(fond, lumiere))
+    d.ellipse([1, 1, 14, 14], fill=f + (255,), outline=teinte((200, 165, 70), niveau * 25))
+    for p in [(4, 4), (11, 5), (5, 11), (10, 11)][:niveau + 1]:
+        d.point(p, fill=(255, 255, 255, 255))
     a = (i - 16) * math.tau / 32
     bout = (7.5 + math.sin(a) * 5, 7.5 - math.cos(a) * 5)
-    d.line([(7.5, 7.5), bout], fill=(255, 210, 60, 255), width=2)
+    d.line([(7.5, 7.5), bout], fill=aiguille + (255,), width=2)
     d.point((round(bout[0]), round(bout[1])), fill=(255, 255, 255, 255))
     d.point((7, 7), fill=(255, 255, 255, 255))
-    img.save(A / f"textures/item/boussole_{i:02d}.png")
+    if niveau >= 2:  # étincelles autour du cadran
+        for p in [(1, 1), (14, 1), (1, 14), (14, 14)] + ([(7, 0), (0, 7), (15, 8), (8, 15)] if niveau == 3 else []):
+            d.point(p, fill=(255, 245, 180, 255))
+    return img
 
-def boussole(i):
-    return {"parent": "minecraft:item/generated", "textures": {"layer0": f"modkatana:item/boussole_{i:02d}"}}
+def modele_plat(texture):
+    return {"parent": "minecraft:item/generated", "textures": {"layer0": f"modkatana:item/{texture}"}}
 
-for i in range(32):
-    ecrire(A / f"models/item/boussole_{i:02d}.json", boussole(i))
-principal = boussole(16)
-principal["overrides"] = [{"predicate": {"modkatana:angle": 0.0 if k == 0 else (2 * k - 1) / 64},
-                           "model": f"modkatana:item/boussole_{(16 + k) % 32:02d}"} for k in range(33)]
-ecrire(A / "models/item/boussole_stellaire.json", principal)
+for nom, aiguille, fond, lumiere in [("boussole_stellaire", (255, 210, 60), (35, 30, 60), (170, 70, 230)),
+                                     ("boussole_forge", (255, 120, 40), (45, 30, 30), (60, 170, 220))]:
+    overrides = []
+    for niveau in range(4):
+        for i in range(32):
+            t = f"{nom}_{niveau}_{i:02d}"
+            boussole_image(i, niveau, aiguille, fond, lumiere).save(A / f"textures/item/{t}.png")
+            ecrire(A / f"models/item/{t}.json", modele_plat(t))
+        for k in range(33):
+            overrides.append({"predicate": {"modkatana:proximite": [0.0, 0.3, 0.6, 0.9][niveau],
+                                            "modkatana:angle": 0.0 if k == 0 else (2 * k - 1) / 64},
+                              "model": f"modkatana:item/{nom}_{niveau}_{(16 + k) % 32:02d}"})
+    principal = modele_plat(f"{nom}_0_16")
+    principal["overrides"] = overrides
+    ecrire(A / f"models/item/{nom}.json", principal)
 
 # --- Personnages 128x128 ---
 def boite(img, u, v, l, h, p, couleur, grain=10):

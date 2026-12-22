@@ -1,5 +1,6 @@
 package fr.ange.modkatana;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -16,7 +17,10 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 
 public class Gardien extends Monster {
     private final ServerBossEvent barre = new ServerBossEvent(Component.literal("Gardien du cratère"),
@@ -63,11 +67,27 @@ public class Gardien extends Monster {
         barre.removePlayer(player);
     }
 
+    /** À sa mort, le gardien laisse un coffre avec la boussole de la forge. */
     @Override
-    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
-        super.dropCustomDeathLoot(level, source, recentlyHit);
-        spawnAtLocation(ModContent.ECLAT);
-        spawnAtLocation(ModContent.METAL);
-        spawnAtLocation(random.nextBoolean() ? ModContent.RUNE_FEU : ModContent.RUNE_GIVRE);
+    public void die(DamageSource source) {
+        super.die(source);
+        if (!(level() instanceof ServerLevel monde)) return;
+        ItemStack[] butin = {
+                new ItemStack(ModContent.BOUSSOLE_FORGE),
+                new ItemStack(ModContent.ECLAT),
+                new ItemStack(ModContent.METAL, 2),
+                new ItemStack(random.nextBoolean() ? ModContent.RUNE_FEU : ModContent.RUNE_GIVRE)};
+        BlockPos pos = blockPosition();
+        for (int essai = 0; essai < 6 && !monde.getBlockState(pos).canBeReplaced(); essai++) {
+            pos = pos.above();
+        }
+        if (monde.getBlockState(pos).canBeReplaced()) {
+            monde.setBlockAndUpdate(pos, Blocks.CHEST.defaultBlockState());
+            if (monde.getBlockEntity(pos) instanceof ChestBlockEntity coffre) {
+                for (int i = 0; i < butin.length; i++) coffre.setItem(10 + i * 2, butin[i]);
+                return;
+            }
+        }
+        for (ItemStack stack : butin) spawnAtLocation(stack);
     }
 }

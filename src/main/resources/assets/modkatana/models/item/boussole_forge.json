@@ -1,0 +1,932 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "modkatana:item/boussole_forge_0_16"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.0
+      },
+      "model": "modkatana:item/boussole_forge_0_16"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.015625
+      },
+      "model": "modkatana:item/boussole_forge_0_17"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.046875
+      },
+      "model": "modkatana:item/boussole_forge_0_18"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.078125
+      },
+      "model": "modkatana:item/boussole_forge_0_19"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.109375
+      },
+      "model": "modkatana:item/boussole_forge_0_20"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.140625
+      },
+      "model": "modkatana:item/boussole_forge_0_21"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.171875
+      },
+      "model": "modkatana:item/boussole_forge_0_22"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.203125
+      },
+      "model": "modkatana:item/boussole_forge_0_23"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.234375
+      },
+      "model": "modkatana:item/boussole_forge_0_24"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.265625
+      },
+      "model": "modkatana:item/boussole_forge_0_25"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.296875
+      },
+      "model": "modkatana:item/boussole_forge_0_26"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.328125
+      },
+      "model": "modkatana:item/boussole_forge_0_27"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.359375
+      },
+      "model": "modkatana:item/boussole_forge_0_28"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.390625
+      },
+      "model": "modkatana:item/boussole_forge_0_29"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.421875
+      },
+      "model": "modkatana:item/boussole_forge_0_30"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.453125
+      },
+      "model": "modkatana:item/boussole_forge_0_31"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.484375
+      },
+      "model": "modkatana:item/boussole_forge_0_00"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.515625
+      },
+      "model": "modkatana:item/boussole_forge_0_01"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.546875
+      },
+      "model": "modkatana:item/boussole_forge_0_02"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.578125
+      },
+      "model": "modkatana:item/boussole_forge_0_03"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.609375
+      },
+      "model": "modkatana:item/boussole_forge_0_04"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.640625
+      },
+      "model": "modkatana:item/boussole_forge_0_05"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.671875
+      },
+      "model": "modkatana:item/boussole_forge_0_06"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.703125
+      },
+      "model": "modkatana:item/boussole_forge_0_07"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.734375
+      },
+      "model": "modkatana:item/boussole_forge_0_08"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.765625
+      },
+      "model": "modkatana:item/boussole_forge_0_09"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.796875
+      },
+      "model": "modkatana:item/boussole_forge_0_10"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.828125
+      },
+      "model": "modkatana:item/boussole_forge_0_11"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.859375
+      },
+      "model": "modkatana:item/boussole_forge_0_12"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.890625
+      },
+      "model": "modkatana:item/boussole_forge_0_13"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.921875
+      },
+      "model": "modkatana:item/boussole_forge_0_14"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.953125
+      },
+      "model": "modkatana:item/boussole_forge_0_15"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.0,
+        "modkatana:angle": 0.984375
+      },
+      "model": "modkatana:item/boussole_forge_0_16"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.0
+      },
+      "model": "modkatana:item/boussole_forge_1_16"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.015625
+      },
+      "model": "modkatana:item/boussole_forge_1_17"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.046875
+      },
+      "model": "modkatana:item/boussole_forge_1_18"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.078125
+      },
+      "model": "modkatana:item/boussole_forge_1_19"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.109375
+      },
+      "model": "modkatana:item/boussole_forge_1_20"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.140625
+      },
+      "model": "modkatana:item/boussole_forge_1_21"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.171875
+      },
+      "model": "modkatana:item/boussole_forge_1_22"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.203125
+      },
+      "model": "modkatana:item/boussole_forge_1_23"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.234375
+      },
+      "model": "modkatana:item/boussole_forge_1_24"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.265625
+      },
+      "model": "modkatana:item/boussole_forge_1_25"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.296875
+      },
+      "model": "modkatana:item/boussole_forge_1_26"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.328125
+      },
+      "model": "modkatana:item/boussole_forge_1_27"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.359375
+      },
+      "model": "modkatana:item/boussole_forge_1_28"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.390625
+      },
+      "model": "modkatana:item/boussole_forge_1_29"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.421875
+      },
+      "model": "modkatana:item/boussole_forge_1_30"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.453125
+      },
+      "model": "modkatana:item/boussole_forge_1_31"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.484375
+      },
+      "model": "modkatana:item/boussole_forge_1_00"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.515625
+      },
+      "model": "modkatana:item/boussole_forge_1_01"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.546875
+      },
+      "model": "modkatana:item/boussole_forge_1_02"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.578125
+      },
+      "model": "modkatana:item/boussole_forge_1_03"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.609375
+      },
+      "model": "modkatana:item/boussole_forge_1_04"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.640625
+      },
+      "model": "modkatana:item/boussole_forge_1_05"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.671875
+      },
+      "model": "modkatana:item/boussole_forge_1_06"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.703125
+      },
+      "model": "modkatana:item/boussole_forge_1_07"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.734375
+      },
+      "model": "modkatana:item/boussole_forge_1_08"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.765625
+      },
+      "model": "modkatana:item/boussole_forge_1_09"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.796875
+      },
+      "model": "modkatana:item/boussole_forge_1_10"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.828125
+      },
+      "model": "modkatana:item/boussole_forge_1_11"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.859375
+      },
+      "model": "modkatana:item/boussole_forge_1_12"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.890625
+      },
+      "model": "modkatana:item/boussole_forge_1_13"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.921875
+      },
+      "model": "modkatana:item/boussole_forge_1_14"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.953125
+      },
+      "model": "modkatana:item/boussole_forge_1_15"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.3,
+        "modkatana:angle": 0.984375
+      },
+      "model": "modkatana:item/boussole_forge_1_16"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.0
+      },
+      "model": "modkatana:item/boussole_forge_2_16"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.015625
+      },
+      "model": "modkatana:item/boussole_forge_2_17"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.046875
+      },
+      "model": "modkatana:item/boussole_forge_2_18"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.078125
+      },
+      "model": "modkatana:item/boussole_forge_2_19"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.109375
+      },
+      "model": "modkatana:item/boussole_forge_2_20"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.140625
+      },
+      "model": "modkatana:item/boussole_forge_2_21"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.171875
+      },
+      "model": "modkatana:item/boussole_forge_2_22"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.203125
+      },
+      "model": "modkatana:item/boussole_forge_2_23"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.234375
+      },
+      "model": "modkatana:item/boussole_forge_2_24"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.265625
+      },
+      "model": "modkatana:item/boussole_forge_2_25"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.296875
+      },
+      "model": "modkatana:item/boussole_forge_2_26"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.328125
+      },
+      "model": "modkatana:item/boussole_forge_2_27"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.359375
+      },
+      "model": "modkatana:item/boussole_forge_2_28"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.390625
+      },
+      "model": "modkatana:item/boussole_forge_2_29"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.421875
+      },
+      "model": "modkatana:item/boussole_forge_2_30"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.453125
+      },
+      "model": "modkatana:item/boussole_forge_2_31"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.484375
+      },
+      "model": "modkatana:item/boussole_forge_2_00"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.515625
+      },
+      "model": "modkatana:item/boussole_forge_2_01"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.546875
+      },
+      "model": "modkatana:item/boussole_forge_2_02"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.578125
+      },
+      "model": "modkatana:item/boussole_forge_2_03"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.609375
+      },
+      "model": "modkatana:item/boussole_forge_2_04"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.640625
+      },
+      "model": "modkatana:item/boussole_forge_2_05"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.671875
+      },
+      "model": "modkatana:item/boussole_forge_2_06"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.703125
+      },
+      "model": "modkatana:item/boussole_forge_2_07"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.734375
+      },
+      "model": "modkatana:item/boussole_forge_2_08"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.765625
+      },
+      "model": "modkatana:item/boussole_forge_2_09"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.796875
+      },
+      "model": "modkatana:item/boussole_forge_2_10"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.828125
+      },
+      "model": "modkatana:item/boussole_forge_2_11"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.859375
+      },
+      "model": "modkatana:item/boussole_forge_2_12"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.890625
+      },
+      "model": "modkatana:item/boussole_forge_2_13"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.921875
+      },
+      "model": "modkatana:item/boussole_forge_2_14"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.953125
+      },
+      "model": "modkatana:item/boussole_forge_2_15"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.6,
+        "modkatana:angle": 0.984375
+      },
+      "model": "modkatana:item/boussole_forge_2_16"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.0
+      },
+      "model": "modkatana:item/boussole_forge_3_16"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.015625
+      },
+      "model": "modkatana:item/boussole_forge_3_17"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.046875
+      },
+      "model": "modkatana:item/boussole_forge_3_18"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.078125
+      },
+      "model": "modkatana:item/boussole_forge_3_19"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.109375
+      },
+      "model": "modkatana:item/boussole_forge_3_20"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.140625
+      },
+      "model": "modkatana:item/boussole_forge_3_21"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.171875
+      },
+      "model": "modkatana:item/boussole_forge_3_22"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.203125
+      },
+      "model": "modkatana:item/boussole_forge_3_23"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.234375
+      },
+      "model": "modkatana:item/boussole_forge_3_24"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.265625
+      },
+      "model": "modkatana:item/boussole_forge_3_25"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.296875
+      },
+      "model": "modkatana:item/boussole_forge_3_26"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.328125
+      },
+      "model": "modkatana:item/boussole_forge_3_27"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.359375
+      },
+      "model": "modkatana:item/boussole_forge_3_28"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.390625
+      },
+      "model": "modkatana:item/boussole_forge_3_29"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.421875
+      },
+      "model": "modkatana:item/boussole_forge_3_30"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.453125
+      },
+      "model": "modkatana:item/boussole_forge_3_31"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.484375
+      },
+      "model": "modkatana:item/boussole_forge_3_00"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.515625
+      },
+      "model": "modkatana:item/boussole_forge_3_01"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.546875
+      },
+      "model": "modkatana:item/boussole_forge_3_02"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.578125
+      },
+      "model": "modkatana:item/boussole_forge_3_03"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.609375
+      },
+      "model": "modkatana:item/boussole_forge_3_04"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.640625
+      },
+      "model": "modkatana:item/boussole_forge_3_05"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.671875
+      },
+      "model": "modkatana:item/boussole_forge_3_06"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.703125
+      },
+      "model": "modkatana:item/boussole_forge_3_07"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.734375
+      },
+      "model": "modkatana:item/boussole_forge_3_08"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.765625
+      },
+      "model": "modkatana:item/boussole_forge_3_09"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.796875
+      },
+      "model": "modkatana:item/boussole_forge_3_10"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.828125
+      },
+      "model": "modkatana:item/boussole_forge_3_11"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.859375
+      },
+      "model": "modkatana:item/boussole_forge_3_12"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.890625
+      },
+      "model": "modkatana:item/boussole_forge_3_13"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.921875
+      },
+      "model": "modkatana:item/boussole_forge_3_14"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.953125
+      },
+      "model": "modkatana:item/boussole_forge_3_15"
+    },
+    {
+      "predicate": {
+        "modkatana:proximite": 0.9,
+        "modkatana:angle": 0.984375
+      },
+      "model": "modkatana:item/boussole_forge_3_16"
+    }
+  ]
+}
