@@ -1,0 +1,85 @@
+package fr.ange.modkatana;
+
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+/** Choix de la voie, fait une seule fois par joueur. */
+public class Voies {
+    private static final String CHEVALIER = "modkatana_chevalier";
+    private static final String SABREUR = "modkatana_sabreur";
+
+    public static boolean estChevalier(Player player) {
+        return player.getTags().contains(CHEVALIER);
+    }
+
+    // Les tags ne sont connus que du serveur : côté client, on laisse le serveur décider.
+    public static boolean estSabreur(Player player) {
+        return player.getTags().contains(SABREUR);
+    }
+
+    private static boolean aChoisi(Player player) {
+        return estChevalier(player) || estSabreur(player);
+    }
+
+    public static void register() {
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayer player = handler.player;
+            if (aChoisi(player)) return;
+            player.sendSystemMessage(Component.literal("Les météorites sont tombées. Choisis ta voie :"));
+            player.sendSystemMessage(bouton("[Chevalier du Lion]", "/voie chevalier", ChatFormatting.GOLD)
+                    .append("   ")
+                    .append(bouton("[Porteur du katana]", "/voie katana", ChatFormatting.AQUA)));
+        });
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) ->
+                dispatcher.register(Commands.literal("voie")
+                        .then(Commands.literal("chevalier")
+                                .executes(c -> choisir(c.getSource().getPlayerOrException(), true)))
+                        .then(Commands.literal("katana")
+                                .executes(c -> choisir(c.getSource().getPlayerOrException(), false)))));
+
+        ServerPlayerEvents.COPY_FROM.register((ancien, nouveau, vivant) -> {
+            if (estChevalier(ancien)) nouveau.addTag(CHEVALIER);
+            if (estSabreur(ancien)) nouveau.addTag(SABREUR);
+        });
+    }
+
+    private static net.minecraft.network.chat.MutableComponent bouton(String texte, String commande, ChatFormatting couleur) {
+        return Component.literal(texte).withStyle(style -> style.withColor(couleur)
+                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, commande)));
+    }
+
+    private static int choisir(ServerPlayer player, boolean chevalier) {
+        if (aChoisi(player)) {
+            player.sendSystemMessage(Component.literal("Ta voie est déjà choisie."));
+            return 0;
+        }
+        player.addTag(chevalier ? CHEVALIER : SABREUR);
+        if (chevalier) {
+            donner(player, ModContent.CASQUE);
+            donner(player, ModContent.PLASTRON);
+            donner(player, ModContent.JAMBIERES);
+            donner(player, ModContent.BOTTES);
+            player.sendSystemMessage(Component.literal("Porte l'armure complète et appuie sur R pour rugir."));
+        } else {
+            donner(player, ModContent.KATANA);
+            player.sendSystemMessage(Component.literal("Frappe pour éveiller ta lame. Clic droit dès le palier 1."));
+        }
+        donner(player, ModContent.APPEL);
+        return 1;
+    }
+
+    private static void donner(ServerPlayer player, Item item) {
+        ItemStack stack = new ItemStack(item);
+        if (!player.getInventory().add(stack)) player.drop(stack, false);
+    }
+}

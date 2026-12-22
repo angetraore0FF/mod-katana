@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "modkatana",
+  "version": "0.1.0",
+  "name": "Lames des Météores",
+  "description": "Choisis ta voie : chevalier du Lion ou porteur du katana météorique.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fr.ange.modkatana.ModKatana"],
+    "client": ["fr.ange.modkatana.client.ModKatanaClient"]
+  },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*" }
+}

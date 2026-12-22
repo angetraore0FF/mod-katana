@@ -1,1 +1,18 @@
-# mod-katana
+# Lames des Météores
+
+Mod d'aventure pour Minecraft Java 1.21.1 (Fabric + Fabric API).
+
+## Installation
+1. Onglet **Actions** du dépôt, dernière compilation réussie, télécharger `mod-katana`.
+2. Décompresser et copier `mod-katana-0.1.0.jar` dans le dossier `mods` du mod-pack.
+3. Vérifier que Fabric API est aussi dans `mods`.
+4. Lancer le jeu sur un nouveau monde.
+
+## Jouer
+- À la première connexion, cliquer sur une voie dans le chat (ouvrir le chat avec T).
+- **Chevalier du Lion** : porter l'armure complète, touche R pour le rugissement.
+- **Porteur du katana** : frapper pour gagner de l'énergie (paliers à 20, 60, 150). Clic droit pour libérer l'onde.
+- **Appel de l'étoile** (clic droit) : fait tomber une météorite avec son gardien et un forgeron.
+  À utiliser loin de tes constructions.
+- **Runes** : rune dans une main, katana dans l'autre, clic droit. Deux runes maximum.
+- **Forgeron** : accroupi, katana en main. Coût : 2 métaux, 1 éclat, 10 niveaux.

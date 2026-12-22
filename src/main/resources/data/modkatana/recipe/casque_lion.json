@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "item": "modkatana:metal_meteorite"
+    }
+  },
+  "result": {
+    "id": "modkatana:casque_lion",
+    "count": 1
+  }
+}
