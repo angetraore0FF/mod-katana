@@ -17,6 +17,8 @@ public class Voies {
     private static final String CHEVALIER = "modkatana_chevalier";
     private static final String SABREUR = "modkatana_sabreur";
 
+    private static final String BOUSSOLE = "modkatana_boussole";
+
     public static boolean estChevalier(Player player) {
         return player.getTags().contains(CHEVALIER);
     }
@@ -33,7 +35,10 @@ public class Voies {
     public static void register() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayer player = handler.player;
-            if (aChoisi(player)) return;
+            if (aChoisi(player)) {
+                donnerBoussole(player);
+                return;
+            }
             player.sendSystemMessage(Component.literal("Les météorites sont tombées. Choisis ta voie :"));
             player.sendSystemMessage(bouton("[Chevalier du Lion]", "/voie chevalier", ChatFormatting.GOLD)
                     .append("   ")
@@ -50,6 +55,7 @@ public class Voies {
         ServerPlayerEvents.COPY_FROM.register((ancien, nouveau, vivant) -> {
             if (estChevalier(ancien)) nouveau.addTag(CHEVALIER);
             if (estSabreur(ancien)) nouveau.addTag(SABREUR);
+            if (ancien.getTags().contains(BOUSSOLE)) nouveau.addTag(BOUSSOLE);
         });
     }
 
@@ -74,8 +80,14 @@ public class Voies {
             donner(player, ModContent.KATANA);
             player.sendSystemMessage(Component.literal("Frappe pour éveiller ta lame. Clic droit dès le palier 1."));
         }
-        donner(player, ModContent.APPEL);
+        donnerBoussole(player);
         return 1;
+    }
+
+    private static void donnerBoussole(ServerPlayer player) {
+        if (!player.addTag(BOUSSOLE)) return;
+        donner(player, ModContent.BOUSSOLE);
+        player.sendSystemMessage(Component.literal("La boussole stellaire pointe vers un cratère."));
     }
 
     private static void donner(ServerPlayer player, Item item) {

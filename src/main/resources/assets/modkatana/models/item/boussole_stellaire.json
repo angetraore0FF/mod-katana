@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "modkatana:item/boussole_16"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "modkatana:angle": 0.0
+      },
+      "model": "modkatana:item/boussole_16"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.015625
+      },
+      "model": "modkatana:item/boussole_17"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.046875
+      },
+      "model": "modkatana:item/boussole_18"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.078125
+      },
+      "model": "modkatana:item/boussole_19"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.109375
+      },
+      "model": "modkatana:item/boussole_20"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.140625
+      },
+      "model": "modkatana:item/boussole_21"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.171875
+      },
+      "model": "modkatana:item/boussole_22"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.203125
+      },
+      "model": "modkatana:item/boussole_23"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.234375
+      },
+      "model": "modkatana:item/boussole_24"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.265625
+      },
+      "model": "modkatana:item/boussole_25"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.296875
+      },
+      "model": "modkatana:item/boussole_26"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.328125
+      },
+      "model": "modkatana:item/boussole_27"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.359375
+      },
+      "model": "modkatana:item/boussole_28"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.390625
+      },
+      "model": "modkatana:item/boussole_29"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.421875
+      },
+      "model": "modkatana:item/boussole_30"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.453125
+      },
+      "model": "modkatana:item/boussole_31"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.484375
+      },
+      "model": "modkatana:item/boussole_00"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.515625
+      },
+      "model": "modkatana:item/boussole_01"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.546875
+      },
+      "model": "modkatana:item/boussole_02"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.578125
+      },
+      "model": "modkatana:item/boussole_03"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.609375
+      },
+      "model": "modkatana:item/boussole_04"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.640625
+      },
+      "model": "modkatana:item/boussole_05"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.671875
+      },
+      "model": "modkatana:item/boussole_06"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.703125
+      },
+      "model": "modkatana:item/boussole_07"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.734375
+      },
+      "model": "modkatana:item/boussole_08"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.765625
+      },
+      "model": "modkatana:item/boussole_09"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.796875
+      },
+      "model": "modkatana:item/boussole_10"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.828125
+      },
+      "model": "modkatana:item/boussole_11"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.859375
+      },
+      "model": "modkatana:item/boussole_12"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.890625
+      },
+      "model": "modkatana:item/boussole_13"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.921875
+      },
+      "model": "modkatana:item/boussole_14"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.953125
+      },
+      "model": "modkatana:item/boussole_15"
+    },
+    {
+      "predicate": {
+        "modkatana:angle": 0.984375
+      },
+      "model": "modkatana:item/boussole_16"
+    }
+  ]
+}

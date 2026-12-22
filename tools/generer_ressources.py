@@ -28,13 +28,6 @@ def bruit(w, h, base, v=14):
     return img
 
 # Objets
-k = vide(); d = ImageDraw.Draw(k)
-d.line([(5, 10), (13, 2)], fill=(190, 215, 255, 255), width=2)
-d.line([(14, 1), (14, 1)], fill=(255, 255, 255, 255))
-d.line([(3, 9), (7, 13)], fill=(230, 180, 60, 255), width=1)
-d.line([(1, 14), (4, 11)], fill=(70, 30, 110, 255), width=2)
-sauver(k, A / "textures/item/katana_meteorite.png")
-
 def gemme(nom, couleur, clair):
     img = vide(); d = ImageDraw.Draw(img)
     d.polygon([(8, 1), (13, 7), (10, 14), (4, 12), (2, 6)], fill=couleur, outline=(25, 20, 35, 255))
@@ -79,23 +72,11 @@ for _ in range(14):
     m.putpixel((x, y), (150, 200, 255, 255)); m.putpixel((x - 1, y), (100, 120, 220, 255))
 sauver(m, A / "textures/block/minerai_meteorite.png")
 
-# Personnages (format 64x64, visage en 8,8)
-for nom, peau, corps, yeux in [("forgeron", (150, 100, 70), (80, 55, 35), (25, 15, 10, 255)),
-                               ("gardien", (50, 45, 65), (35, 30, 50), (200, 120, 255, 255))]:
-    img = bruit(64, 64, corps)
-    img.paste(bruit(32, 16, peau, 8), (0, 0))
-    d = ImageDraw.Draw(img)
-    d.rectangle([9, 11, 10, 12], fill=yeux); d.rectangle([13, 11, 14, 12], fill=yeux)
-    if nom == "forgeron":
-        d.rectangle([10, 14, 13, 15], fill=(210, 210, 210, 255))
-    sauver(img, A / f"textures/entity/{nom}.png")
-
 # Modèles
 objets = ["metal_meteorite", "eclat_gardien", "rune_feu", "rune_givre", "appel_etoile",
           "casque_lion", "plastron_lion", "jambieres_lion", "bottes_lion"]
-for n in objets + ["katana_meteorite"]:
-    parent = "minecraft:item/handheld" if n == "katana_meteorite" else "minecraft:item/generated"
-    ecrire(A / f"models/item/{n}.json", {"parent": parent, "textures": {"layer0": f"modkatana:item/{n}"}})
+for n in objets:
+    ecrire(A / f"models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"modkatana:item/{n}"}})
 ecrire(A / "models/block/minerai_meteorite.json",
        {"parent": "minecraft:block/cube_all", "textures": {"all": "modkatana:block/minerai_meteorite"}})
 ecrire(A / "models/item/minerai_meteorite.json", {"parent": "modkatana:block/minerai_meteorite"})
@@ -103,7 +84,7 @@ ecrire(A / "blockstates/minerai_meteorite.json", {"variants": {"": {"model": "mo
 
 noms = {"item.modkatana.metal_meteorite": "Métal de météorite", "item.modkatana.eclat_gardien": "Éclat de gardien",
         "item.modkatana.rune_feu": "Rune de feu", "item.modkatana.rune_givre": "Rune de givre",
-        "item.modkatana.appel_etoile": "Appel de l'étoile", "item.modkatana.katana_meteorite": "Katana météorique",
+        "item.modkatana.appel_etoile": "Appel de l'étoile", "item.modkatana.boussole_stellaire": "Boussole stellaire", "item.modkatana.katana_meteorite": "Katana météorique",
         "item.modkatana.casque_lion": "Casque du Lion", "item.modkatana.plastron_lion": "Plastron du Lion",
         "item.modkatana.jambieres_lion": "Jambières du Lion", "item.modkatana.bottes_lion": "Bottes du Lion",
         "block.modkatana.minerai_meteorite": "Minerai de météorite", "entity.modkatana.forgeron": "Forgeron des étoiles",
@@ -127,6 +108,7 @@ def forme(nom, motif, cles):
 forme("katana_meteorite", ["  M", " M ", "S  "], {"M": M, "S": "minecraft:stick"})
 forme("rune_feu", [" B ", "BMB", " B "], {"M": M, "B": "minecraft:blaze_powder"})
 forme("rune_givre", [" B ", "BMB", " B "], {"M": M, "B": "minecraft:snowball"})
+forme("boussole_stellaire", [" M ", "MRM", " M "], {"M": "minecraft:iron_ingot", "R": M})
 forme("appel_etoile", [" I ", "IDI", " I "], {"I": "minecraft:iron_ingot", "D": "minecraft:diamond"})
 forme("casque_lion", ["MMM", "M M"], {"M": M})
 forme("plastron_lion", ["M M", "MMM", "MMM"], {"M": M})

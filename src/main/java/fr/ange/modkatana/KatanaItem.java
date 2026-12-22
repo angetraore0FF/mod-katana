@@ -108,6 +108,11 @@ public class KatanaItem extends SwordItem {
     }
 
     @Override
+    public boolean isFoil(ItemStack stack) {
+        return palier(stack) >= 3 || super.isFoil(stack);
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         int palier = palier(stack);
         lines.add(Component.literal(RARETES[rarete(stack)]).withStyle(ChatFormatting.GOLD));

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MRM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "modkatana:metal_meteorite"
+    }
+  },
+  "result": {
+    "id": "modkatana:boussole_stellaire",
+    "count": 1
+  }
+}
