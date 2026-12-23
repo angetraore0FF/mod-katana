@@ -31,7 +31,7 @@ public record Technique() implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, Technique> CODEC = StreamCodec.unit(INSTANCE);
 
     public static final String[] NOMS = {"Griffe de braise", "Rugissement", "Bond du fauve", "Couronne solaire"};
-    public static final int[] COUTS = {15, 40, 70, 100};
+    public static final int[] COUTS = {5, 20, 50, 80};
     private static final int[] RECHARGES = {20, 100, 200, 1200};
 
     @Override

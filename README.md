@@ -11,8 +11,8 @@ Mod d'aventure pour Minecraft Java 1.21.1 (Fabric + Fabric API).
 ## Jouer
 - À la première connexion, cliquer sur une voie dans le chat (ouvrir le chat avec T).
 - **Chevalier du Lion** : touche G pour revêtir ou ranger l'armure du médaillon. Armure complète, touche R pour
-  la technique choisie, Maj + R pour changer : Griffe de braise (15), Rugissement (40), Bond du fauve (70),
-  Couronne solaire (100). Base de 40 cosmos, qui monte au combat, deux fois plus vite à faible vie.
+  la technique choisie, Maj + R pour changer : Griffe de braise (5), Rugissement (20), Bond du fauve (50),
+  Couronne solaire (80). Base de 40 cosmos, qui monte au combat, deux fois plus vite à faible vie.
 - Le katana dépense 40 de mana par onde. Le mana se régénère seul.
 - **Porteur du katana** : frapper pour gagner de l'énergie (paliers à 20, 60, 150). Clic droit pour libérer l'onde.
 - **Boussole stellaire** : elle pointe vers le cratère du monde et brille à l'approche. Clic droit pour la distance.
