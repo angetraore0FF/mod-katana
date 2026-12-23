@@ -21,6 +21,8 @@ public class ModKatana implements ModInitializer {
         Cratere.register();
         Gardien.register();
         // après le gardien : une défaite dans l'arène n'est pas une mort
+        Epreuves.register();
         Coffret.register();
+        Grades.register();
     }
 }

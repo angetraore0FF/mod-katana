@@ -55,10 +55,11 @@ def faces(u, v, l, h, p):
 
 OMBRE = {"haut": 28, "bas": -34, "droite": -14, "avant": 0, "gauche": -14, "arriere": -22}
 
-def peindre(img, rect, couleur, ombre, lignes=None, lisere=ARGENT):
+def peindre(img, rect, couleur, ombre, lignes=None, lisere=None):
     """Plaque avec liseré ; lignes=(début, fin) limite la hauteur peinte."""
     x0, y0, l, h = rect
     a, b = lignes or (0, h)
+    lisere = lisere or ARGENT
     for x in range(l):
         for y in range(a, b):
             bord = y in (a, b - 1) and l > 2 and b - a > 2
@@ -105,9 +106,24 @@ def texture(pieces, haut):
             d.point((u + p, v + p), fill=(255, 250, 220, 255))
     return img
 
-haut, bas = texture(HAUT, True), texture(BAS, False)
+# bronze (défaut), argent, or : (plaque, liseré, gemme, crinière)
+GRADES = [("", (128, 76, 42), (212, 146, 84), (255, 168, 40), (105, 55, 32)),
+          ("_argent", (128, 140, 168), (228, 234, 248), (60, 180, 255), (150, 160, 190)),
+          ("_or", (188, 136, 28), (255, 228, 115), (80, 220, 255), (205, 92, 30))]
+
+def palette(plaque, lisere, gemme, crin):
+    """Recolore les formes : les pièces gardent leur rôle (plaque, liseré, gemme, crinière)."""
+    global NUIT, ARGENT, AMBRE, CRIN, HAUT, BAS
+    table = {NUIT: plaque, ARGENT: lisere, AMBRE: gemme, CRIN: crin}
+    HAUT = [p[:2] + (table[p[2]],) + p[3:] for p in HAUT]
+    BAS = [p[:2] + (table[p[2]],) + p[3:] for p in BAS]
+    NUIT, ARGENT, AMBRE, CRIN = plaque, lisere, gemme, crin
+
 (A / "entity").mkdir(exist_ok=True)
-haut.save(A / "entity/armure_lion.png"); bas.save(A / "entity/armure_lion_bas.png")
+for suffixe, *couleurs in GRADES:
+    palette(*couleurs)
+    haut, bas = texture(HAUT, True), texture(BAS, False)
+    haut.save(A / f"entity/armure_lion{suffixe}.png"); bas.save(A / f"entity/armure_lion_bas{suffixe}.png")
 
 # --- Modèle Java ---
 def java(pieces, nom, gonflement):
@@ -136,15 +152,16 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.component.CustomModelData;
 
 public class Armure {
     private static final ModelLayerLocation HAUT = new ModelLayerLocation(ModKatana.id("armure_lion"), "haut");
     private static final ModelLayerLocation BAS = new ModelLayerLocation(ModKatana.id("armure_lion"), "bas");
-    private static final ResourceLocation TEXTURE_HAUT = ModKatana.id("textures/entity/armure_lion.png");
-    private static final ResourceLocation TEXTURE_BAS = ModKatana.id("textures/entity/armure_lion_bas.png");
+    private static final String[] GRADES = {"", "_argent", "_or"};
 
     private static HumanoidModel<LivingEntity> modeleHaut;
     private static HumanoidModel<LivingEntity> modeleBas;
@@ -166,7 +183,16 @@ public class Armure {
             modele.body.visible = emplacement == EquipmentSlot.CHEST || bas;
             modele.rightArm.visible = modele.leftArm.visible = emplacement == EquipmentSlot.CHEST;
             modele.rightLeg.visible = modele.leftLeg.visible = bas || emplacement == EquipmentSlot.FEET;
-            ArmorRenderer.renderPart(pose, tampons, lumiere, pile, modele, bas ? TEXTURE_BAS : TEXTURE_HAUT);
+            int grade = Math.min(2, Math.max(0, pile.getOrDefault(DataComponents.CUSTOM_MODEL_DATA,
+                    CustomModelData.DEFAULT).value()));
+            if (!bas) {
+                for (String aile : new String[] {"aile_d", "aile_g"}) {
+                    modele.head.getChild(aile).yScale = grade == 2 ? 1.8F : 1.0F;
+                    modele.head.getChild(aile).zScale = grade == 2 ? 1.4F : 1.0F;
+                }
+            }
+            ArmorRenderer.renderPart(pose, tampons, lumiere, pile, modele, ModKatana.id(
+                    "textures/entity/armure_lion" + (bas ? "_bas" : "") + GRADES[grade] + ".png"));
         }, ModContent.CASQUE, ModContent.PLASTRON, ModContent.JAMBIERES, ModContent.BOTTES);
     }
 
@@ -186,10 +212,35 @@ def icone(nom, rects, gemme):
     d.point(gemme, fill=teinte(AMBRE, 0))
     img.save(A / f"item/{nom}.png")
 
-icone("casque_lion", [([3, 4, 12, 9], NUIT), ([3, 9, 5, 13], NUIT), ([10, 9, 12, 13], NUIT), ([1, 1, 3, 7], ARGENT), ([12, 1, 14, 7], ARGENT), ([7, 1, 8, 5], ARGENT)], (7, 6))
-icone("plastron_lion", [([4, 4, 11, 14], NUIT), ([0, 2, 5, 6], ARGENT), ([10, 2, 15, 6], ARGENT), ([5, 3, 10, 5], ARGENT)], (8, 8))
-icone("jambieres_lion", [([3, 2, 12, 5], ARGENT), ([3, 5, 6, 14], NUIT), ([9, 5, 12, 14], NUIT), ([7, 5, 8, 10], ARGENT)], (4, 9))
-icone("bottes_lion", [([2, 6, 6, 13], ARGENT), ([9, 6, 13, 13], ARGENT), ([1, 7, 2, 10], NUIT), ([13, 7, 14, 10], NUIT)], (4, 6))
+import json
+MODELES = RACINE / "src/main/resources/assets/modkatana/models/item"
+
+def modele(nom, texture_nom, overrides=None):
+    contenu = {"parent": "minecraft:item/generated", "textures": {"layer0": f"modkatana:item/{texture_nom}"}}
+    if overrides: contenu["overrides"] = overrides
+    (MODELES / f"{nom}.json").write_text(json.dumps(contenu, indent=2) + "\n", encoding="utf-8")
+
+for suffixe, *couleurs in GRADES:
+    palette(*couleurs)
+    icone(f"casque_lion{suffixe}", [([3, 4, 12, 9], NUIT), ([3, 9, 5, 13], NUIT), ([10, 9, 12, 13], NUIT), ([1, 1, 3, 7], ARGENT), ([12, 1, 14, 7], ARGENT), ([7, 1, 8, 5], ARGENT)], (7, 6))
+    icone(f"plastron_lion{suffixe}", [([4, 4, 11, 14], NUIT), ([0, 2, 5, 6], ARGENT), ([10, 2, 15, 6], ARGENT), ([5, 3, 10, 5], ARGENT)], (8, 8))
+    icone(f"jambieres_lion{suffixe}", [([3, 2, 12, 5], ARGENT), ([3, 5, 6, 14], NUIT), ([9, 5, 12, 14], NUIT), ([7, 5, 8, 10], ARGENT)], (4, 9))
+    icone(f"bottes_lion{suffixe}", [([2, 6, 6, 13], ARGENT), ([9, 6, 13, 13], ARGENT), ([1, 7, 2, 10], NUIT), ([13, 7, 14, 10], NUIT)], (4, 6))
+
+for piece in ["casque_lion", "plastron_lion", "jambieres_lion", "bottes_lion"]:
+    modele(piece, piece, [{"predicate": {"custom_model_data": i}, "model": f"modkatana:item/{piece}{s}"}
+                          for i, s in [(1, "_argent"), (2, "_or")]])
+    for s in ["_argent", "_or"]:
+        modele(piece + s, piece + s)
+
+# sceau d'épreuve : médaille de cire frappée d'une étoile
+sceau = Image.new("RGBA", (16, 16), T); d = ImageDraw.Draw(sceau)
+d.polygon([(4, 9), (2, 15), (5, 13), (7, 15), (7, 10)], fill=(40, 60, 150, 255))
+d.polygon([(11, 9), (13, 15), (10, 13), (8, 15), (8, 10)], fill=(40, 60, 150, 255))
+d.ellipse([2, 0, 13, 11], fill=(230, 180, 55, 255), outline=(130, 85, 20, 255))
+d.polygon([(8, 2), (9, 5), (12, 5), (9, 7), (10, 10), (8, 8), (5, 10), (6, 7), (3, 5), (7, 5)], fill=(255, 245, 190, 255))
+sceau.save(A / "item/sceau_epreuve.png")
+modele("sceau_epreuve", "sceau_epreuve")
 
 # --- Aperçu de face ---
 def apercu(chemin):
@@ -221,7 +272,15 @@ def apercu(chemin):
         if angle:
             couche = couche.rotate(-math.degrees(angle), 0, center=(px, py))
         toile.alpha_composite(couche)
-    toile.save(chemin)
+    return toile
 
 if len(sys.argv) > 1:
-    apercu(sys.argv[1])
+    vues = []
+    for suffixe, *couleurs in GRADES:
+        palette(*couleurs)
+        haut, bas = texture(HAUT, True), texture(BAS, False)
+        vues.append(apercu(None))
+    planche = Image.new("RGBA", (sum(v.width for v in vues), vues[0].height))
+    for i, v in enumerate(vues):
+        planche.paste(v, (i * v.width, 0))
+    planche.resize((planche.width // 2, planche.height // 2), 0).save(sys.argv[1])

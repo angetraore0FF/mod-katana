@@ -58,7 +58,7 @@ public record Technique() implements CustomPacketPayload {
             return;
         }
         if (joueur.isShiftKeyDown()) {
-            int suivante = (Energies.technique(joueur) + 1) % NOMS.length;
+            int suivante = (Energies.technique(joueur) + 1) % (Grades.grade(joueur) + 2);
             Energies.choisirTechnique(joueur, suivante);
             dire(joueur, "Niveau " + (suivante + 1) + " : " + NOMS[suivante] + " (" + COUTS[suivante] + " cosmos)");
             return;
@@ -70,7 +70,8 @@ public record Technique() implements CustomPacketPayload {
             dire(joueur, "Il te faut l'armure du Lion complète");
             return;
         }
-        int niveau = Energies.technique(joueur);
+        // bronze : niveaux 1 et 2, argent : 3, or : l'arcane
+        int niveau = Math.min(Energies.technique(joueur), Grades.grade(joueur) + 1);
         int attente = Energies.attente(joueur, niveau);
         if (attente > 0) {
             dire(joueur, NOMS[niveau] + " se recharge : " + (attente / 20 + 1) + " s");

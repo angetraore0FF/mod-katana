@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public class ModContent {
     private static final List<Item> ITEMS = new ArrayList<>();
 
-    public static Item METAL, ECLAT, RUNE_FEU, RUNE_GIVRE, APPEL, KATANA, BOUSSOLE, BOUSSOLE_FORGE, MEDAILLON;
+    public static Item METAL, ECLAT, RUNE_FEU, RUNE_GIVRE, APPEL, KATANA, BOUSSOLE, BOUSSOLE_FORGE, MEDAILLON, SCEAU;
     public static Item CASQUE, PLASTRON, JAMBIERES, BOTTES;
     public static Block MINERAI;
     public static EntityType<Forgeron> FORGERON;
@@ -52,6 +52,7 @@ public class ModContent {
         APPEL = item("appel_etoile", new AppelEtoileItem(new Item.Properties().stacksTo(16)));
         BOUSSOLE = item("boussole_stellaire", new BoussoleItem(false, new Item.Properties().stacksTo(1)));
         BOUSSOLE_FORGE = item("boussole_forge", new BoussoleItem(true, new Item.Properties().stacksTo(1)));
+        SCEAU = item("sceau_epreuve", new SceauItem(new Item.Properties().stacksTo(1)));
         MEDAILLON = item("medaillon_lion", new MedaillonItem(new Item.Properties().stacksTo(1)));
         KATANA = item("katana_meteorite", new KatanaItem(new Item.Properties()
                 .attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3, -2.0F))));

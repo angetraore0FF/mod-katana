@@ -89,7 +89,7 @@ public class Gardien extends Monster {
             origine = blockPosition();
             challenger = joueur.getUUID();
             BlockPos sol = new BlockPos(origine.getX(), HAUTEUR_ARENE, origine.getZ());
-            batirArene(monde, sol);
+            batirArene(monde, sol, true);
             teleportTo(sol.getX() + 0.5, sol.getY() + 1, sol.getZ() - 11.5);
             joueur.teleportTo(monde, sol.getX() + 0.5, sol.getY() + 1, sol.getZ() + 12.5, 180.0F, 0.0F);
             setHealth(getMaxHealth());
@@ -142,7 +142,7 @@ public class Gardien extends Monster {
         joueur.fallDistance = 0;
     }
 
-    private static void batirArene(ServerLevel monde, BlockPos centre) {
+    static void batirArene(ServerLevel monde, BlockPos centre, boolean refuges) {
         int rayon = 24;
         for (int dx = -rayon - 1; dx <= rayon + 1; dx++) {
             for (int dz = -rayon - 1; dz <= rayon + 1; dz++) {
@@ -175,6 +175,7 @@ public class Gardien extends Monster {
             }
             monde.setBlockAndUpdate(pilier.above(5), Blocks.SOUL_LANTERN.defaultBlockState());
         }
+        if (!refuges) return;
         for (int sx : new int[] {-13, 13}) {
             for (int sz : new int[] {-13, 13}) {
                 batirRefuge(monde, centre.offset(sx, 0, sz), Integer.signum(sz));
@@ -252,6 +253,8 @@ public class Gardien extends Monster {
         }
         super.die(source);
         if (!(level() instanceof ServerLevel monde)) return;
+        // ouvre l'épreuve d'or
+        if (source.getEntity() instanceof ServerPlayer tueur) tueur.addTag("modkatana_vainqueur");
         if (depuisArene) {
             if (vainqueur != null && vainqueur.isAlive()) {
                 renvoyer(vainqueur, origine);

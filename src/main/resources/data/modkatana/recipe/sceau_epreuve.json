@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GMG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "M": {
+      "item": "modkatana:metal_meteorite"
+    }
+  },
+  "result": {
+    "id": "modkatana:sceau_epreuve",
+    "count": 1
+  }
+}

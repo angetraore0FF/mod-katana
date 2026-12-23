@@ -14,15 +14,16 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.component.CustomModelData;
 
 public class Armure {
     private static final ModelLayerLocation HAUT = new ModelLayerLocation(ModKatana.id("armure_lion"), "haut");
     private static final ModelLayerLocation BAS = new ModelLayerLocation(ModKatana.id("armure_lion"), "bas");
-    private static final ResourceLocation TEXTURE_HAUT = ModKatana.id("textures/entity/armure_lion.png");
-    private static final ResourceLocation TEXTURE_BAS = ModKatana.id("textures/entity/armure_lion_bas.png");
+    private static final String[] GRADES = {"", "_argent", "_or"};
 
     private static HumanoidModel<LivingEntity> modeleHaut;
     private static HumanoidModel<LivingEntity> modeleBas;
@@ -44,7 +45,16 @@ public class Armure {
             modele.body.visible = emplacement == EquipmentSlot.CHEST || bas;
             modele.rightArm.visible = modele.leftArm.visible = emplacement == EquipmentSlot.CHEST;
             modele.rightLeg.visible = modele.leftLeg.visible = bas || emplacement == EquipmentSlot.FEET;
-            ArmorRenderer.renderPart(pose, tampons, lumiere, pile, modele, bas ? TEXTURE_BAS : TEXTURE_HAUT);
+            int grade = Math.min(2, Math.max(0, pile.getOrDefault(DataComponents.CUSTOM_MODEL_DATA,
+                    CustomModelData.DEFAULT).value()));
+            if (!bas) {
+                for (String aile : new String[] {"aile_d", "aile_g"}) {
+                    modele.head.getChild(aile).yScale = grade == 2 ? 1.8F : 1.0F;
+                    modele.head.getChild(aile).zScale = grade == 2 ? 1.4F : 1.0F;
+                }
+            }
+            ArmorRenderer.renderPart(pose, tampons, lumiere, pile, modele, ModKatana.id(
+                    "textures/entity/armure_lion" + (bas ? "_bas" : "") + GRADES[grade] + ".png"));
         }, ModContent.CASQUE, ModContent.PLASTRON, ModContent.JAMBIERES, ModContent.BOTTES);
     }
 

@@ -2,5 +2,19 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "modkatana:item/bottes_lion"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "modkatana:item/bottes_lion_argent"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "modkatana:item/bottes_lion_or"
+    }
+  ]
 }

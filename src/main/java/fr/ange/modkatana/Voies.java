@@ -56,10 +56,10 @@ public class Voies {
                                 .executes(c -> choisir(c.getSource().getPlayerOrException(), false)))));
 
         ServerPlayerEvents.COPY_FROM.register((ancien, nouveau, vivant) -> {
-            if (estChevalier(ancien)) nouveau.addTag(CHEVALIER);
-            if (estSabreur(ancien)) nouveau.addTag(SABREUR);
-            if (ancien.getTags().contains(BOUSSOLE)) nouveau.addTag(BOUSSOLE);
-            if (ancien.getTags().contains(MEDAILLON)) nouveau.addTag(MEDAILLON);
+            // voie, objets reçus, grade : tout ce que le mod a noté suit le joueur
+            for (String tag : ancien.getTags()) {
+                if (tag.startsWith("modkatana_")) nouveau.addTag(tag);
+            }
         });
     }
 
