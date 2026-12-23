@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,6 +18,8 @@ public class Energies {
         int mana = MAX;
         int cosmos = COSMOS_DE_BASE;
         int dernierCombat;
+        int technique;
+        final int[] pretA = new int[4];
     }
 
     private static final Map<UUID, Etat> ETATS = new HashMap<>();
@@ -42,6 +45,23 @@ public class Energies {
         etat(joueur).cosmos = Math.max(0, Math.min(MAX, valeur));
     }
 
+    public static int technique(ServerPlayer joueur) {
+        return etat(joueur).technique;
+    }
+
+    public static void choisirTechnique(ServerPlayer joueur, int niveau) {
+        etat(joueur).technique = niveau;
+    }
+
+    /** Ticks restants avant de pouvoir relancer une technique. */
+    public static int attente(ServerPlayer joueur, int niveau) {
+        return Math.max(0, etat(joueur).pretA[niveau] - joueur.server.getTickCount());
+    }
+
+    public static void recharger(ServerPlayer joueur, int niveau, int duree) {
+        etat(joueur).pretA[niveau] = joueur.server.getTickCount() + duree;
+    }
+
     /** Le cosmos monte deux fois plus vite quand la vie est basse. */
     private static void embraser(ServerPlayer joueur, int gain) {
         if (!Voies.estChevalier(joueur)) return;
@@ -58,6 +78,9 @@ public class Energies {
             return true;
         });
 
+        // les recharges sont comptées en ticks du serveur : on repart de zéro à chaque démarrage
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> ETATS.clear());
+
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             int temps = server.getTickCount();
             if (temps % 10 != 0) return;
@@ -69,7 +92,7 @@ public class Energies {
                 if (etat.cosmos < COSMOS_DE_BASE) etat.cosmos++;
                 else if (etat.cosmos > COSMOS_DE_BASE && temps - etat.dernierCombat > 200) etat.cosmos--;
                 int voie = Voies.estChevalier(joueur) ? 1 : Voies.estSabreur(joueur) ? 2 : 0;
-                ServerPlayNetworking.send(joueur, new EtatPayload(voie, etat.mana, etat.cosmos));
+                ServerPlayNetworking.send(joueur, new EtatPayload(voie, etat.mana, etat.cosmos, etat.technique));
             }
         });
     }

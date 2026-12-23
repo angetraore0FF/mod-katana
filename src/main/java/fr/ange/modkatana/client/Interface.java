@@ -3,6 +3,7 @@ package fr.ange.modkatana.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import fr.ange.modkatana.ActivationPayload;
 import fr.ange.modkatana.EtatPayload;
+import fr.ange.modkatana.Technique;
 import fr.ange.modkatana.TransformationPayload;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -16,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Jauges, touche du médaillon et caméra de transformation. */
 public class Interface {
-    private static EtatPayload etat = new EtatPayload(0, 0, 0);
+    private static EtatPayload etat = new EtatPayload(0, 0, 0, 0);
     private static CameraType ancienneCamera;
     private static int camera;
 
@@ -41,7 +42,14 @@ public class Interface {
         HudRenderCallback.EVENT.register((dessin, delta) -> {
             Minecraft client = Minecraft.getInstance();
             if (client.options.hideGui || client.player == null || client.player.isSpectator()) return;
-            if (etat.voie() == 1) jauge(dessin, "Cosmos", etat.cosmos(), 0xFFFFA828);
+            if (etat.voie() == 1) {
+                jauge(dessin, "Cosmos", etat.cosmos(), 0xFFFFA828);
+                int niveau = etat.technique();
+                String texte = (niveau + 1) + ". " + Technique.NOMS[niveau];
+                int couleur = etat.cosmos() >= Technique.COUTS[niveau] ? 0xFFFFD27A : 0xFF8A8A8A;
+                dessin.drawString(client.font, texte,
+                        dessin.guiWidth() - 10 - client.font.width(texte), dessin.guiHeight() - 36, couleur);
+            }
             if (etat.voie() == 2) jauge(dessin, "Mana", etat.mana(), 0xFF3C8CFF);
         });
     }
