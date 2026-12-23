@@ -73,7 +73,7 @@ public class Transformation {
         }
         ItemStack medaillon = medaillon(joueur);
         if (medaillon.isEmpty()) {
-            dire(joueur, "Tu n'as pas ton médaillon sur toi");
+            if (!Coffret.rappeler(joueur)) dire(joueur, "Tu n'as pas ton médaillon sur toi");
         } else if (!MedaillonItem.contenu(medaillon).isEmpty()) {
             EN_COURS.put(joueur.getUUID(), 0);
             joueur.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 3, false, false));
