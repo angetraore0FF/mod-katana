@@ -266,6 +266,7 @@ public class Gardien extends Monster {
         ItemStack[] butin = {
                 new ItemStack(ModContent.BOUSSOLE_FORGE),
                 new ItemStack(ModContent.ECLAT),
+                new ItemStack(ModContent.COEUR),
                 new ItemStack(ModContent.METAL, 2),
                 new ItemStack(random.nextBoolean() ? ModContent.RUNE_FEU : ModContent.RUNE_GIVRE)};
         BlockPos pos = blockPosition();

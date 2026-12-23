@@ -63,7 +63,7 @@ public class KatanaItem extends SwordItem {
     public float getAttackDamageBonus(Entity target, float damage, DamageSource source) {
         if (source.getDirectEntity() instanceof Player player && Voies.estSabreur(player)) {
             ItemStack stack = player.getMainHandItem();
-            return palier(stack) * 1.5F + rarete(stack) * 2.0F;
+            return palier(stack) * 1.5F + rarete(stack) * 2.0F + (data(stack).getBoolean("trempe") ? 3.0F : 0.0F);
         }
         return 0.0F;
     }
@@ -92,16 +92,19 @@ public class KatanaItem extends SwordItem {
             return InteractionResultHolder.pass(stack);
         }
         if (level instanceof ServerLevel server && player instanceof ServerPlayer joueur) {
-            if (Energies.mana(joueur) < 40) {
-                player.displayClientMessage(Component.literal("Mana insuffisant (40 requis)"), true);
+            int cout = data(stack).getBoolean("trempe") ? 30 : 40;
+            if (Energies.mana(joueur) < cout) {
+                player.displayClientMessage(Component.literal("Mana insuffisant (" + cout + " requis)"), true);
                 return InteractionResultHolder.fail(stack);
             }
-            Energies.depenserMana(joueur, 40);
+            Energies.depenserMana(joueur, cout);
             double rayon = 3.0 + palier;
             float degats = 4.0F + palier * 3.0F + rarete(stack) * 3.0F;
             for (LivingEntity cible : level.getEntitiesOfClass(LivingEntity.class,
                     player.getBoundingBox().inflate(rayon), e -> e != player && !(e instanceof Player))) {
+                Quetes.onde = true;
                 cible.hurt(player.damageSources().playerAttack(player), degats);
+                Quetes.onde = false;
                 if (aRune(stack, "feu")) cible.igniteForSeconds(5);
                 if (aRune(stack, "givre")) cible.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2));
             }
@@ -128,5 +131,8 @@ public class KatanaItem extends SwordItem {
         String runes = (aRune(stack, "feu") ? "Feu " : "") + (aRune(stack, "givre") ? "Givre" : "");
         lines.add(Component.literal("Runes : " + (runes.isEmpty() ? "aucune" : runes.trim()))
                 .withStyle(ChatFormatting.GRAY));
+        if (data(stack).getBoolean("trempe")) {
+            lines.add(Component.literal("Lame trempée").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
     }
 }

@@ -48,6 +48,12 @@ d.polygon([(8, 0), (10, 6), (15, 8), (10, 10), (8, 15), (6, 10), (1, 8), (6, 6)]
 d.point((8, 8), fill=(255, 255, 255, 255))
 sauver(img, A / "textures/item/appel_etoile.png")
 
+img = vide(); d = ImageDraw.Draw(img)
+d.polygon([(8, 14), (2, 8), (2, 4), (5, 2), (8, 5), (11, 2), (14, 4), (14, 8)], fill=(235, 70, 150, 255), outline=(90, 15, 70, 255))
+d.polygon([(8, 5), (9, 7), (12, 8), (9, 9), (8, 12), (7, 9), (4, 8), (7, 7)], fill=(255, 235, 140, 255))
+d.point((5, 4), fill=(255, 255, 255, 255))
+sauver(img, A / "textures/item/coeur_etoile.png")
+
 # Armure portée
 for couche in (1, 2):
     sauver(bruit(64, 32, (215, 160, 40)), A / f"textures/models/armor/lion_layer_{couche}.png")
@@ -67,7 +73,7 @@ d.polygon([(8, 6), (10, 9), (8, 12), (6, 9)], fill=(255, 168, 40, 255))
 d.point((7, 8), fill=(255, 250, 220, 255))
 sauver(img, A / "textures/item/medaillon_lion.png")
 
-objets = ["medaillon_lion", "metal_meteorite", "eclat_gardien", "rune_feu", "rune_givre", "appel_etoile",
+objets = ["coeur_etoile", "medaillon_lion", "metal_meteorite", "eclat_gardien", "rune_feu", "rune_givre", "appel_etoile",
           "casque_lion", "plastron_lion", "jambieres_lion", "bottes_lion"]
 for n in objets:
     ecrire(A / f"models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"modkatana:item/{n}"}})
@@ -76,7 +82,7 @@ ecrire(A / "models/block/minerai_meteorite.json",
 ecrire(A / "models/item/minerai_meteorite.json", {"parent": "modkatana:block/minerai_meteorite"})
 ecrire(A / "blockstates/minerai_meteorite.json", {"variants": {"": {"model": "modkatana:block/minerai_meteorite"}}})
 
-noms = {"item.modkatana.metal_meteorite": "Métal de météorite", "item.modkatana.medaillon_lion": "Médaillon du Lion", "item.modkatana.sceau_epreuve": "Sceau d'épreuve", "key.modkatana.medaillon": "Activer le médaillon", "item.modkatana.eclat_gardien": "Éclat de gardien",
+noms = {"item.modkatana.coeur_etoile": "Cœur d'étoile", "item.modkatana.metal_meteorite": "Métal de météorite", "item.modkatana.medaillon_lion": "Médaillon du Lion", "item.modkatana.sceau_epreuve": "Sceau d'épreuve", "key.modkatana.medaillon": "Activer le médaillon", "item.modkatana.eclat_gardien": "Éclat de gardien",
         "item.modkatana.rune_feu": "Rune de feu", "item.modkatana.rune_givre": "Rune de givre",
         "item.modkatana.appel_etoile": "Appel de l'étoile", "item.modkatana.boussole_stellaire": "Boussole stellaire", "item.modkatana.boussole_forge": "Boussole de la forge", "item.modkatana.katana_meteorite": "Katana météorique",
         "item.modkatana.casque_lion": "Casque du Lion", "item.modkatana.plastron_lion": "Plastron du Lion",

@@ -24,5 +24,6 @@ public class ModKatana implements ModInitializer {
         Epreuves.register();
         Coffret.register();
         Grades.register();
+        Quetes.register();
     }
 }

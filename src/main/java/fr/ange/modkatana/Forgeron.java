@@ -50,10 +50,14 @@ public class Forgeron extends PathfinderMob {
         if (level().isClientSide) return InteractionResult.SUCCESS;
 
         ItemStack lame = player.getMainHandItem();
+        if (!player.isShiftKeyDown() && Voies.estSabreur(player) && Quetes.ouvertes(lame)) {
+            Quetes.parler(player, lame);
+            return InteractionResult.CONSUME;
+        }
         if (!lame.is(ModContent.KATANA) || !player.isShiftKeyDown()) {
             dire(player, "Contre " + METAL + " métaux de météorite, " + ECLAT + " éclat de gardien et "
                     + TRIBUT + " niveaux, je te forge une autre lame. Le sort choisit. "
-                    + "Accroupis-toi et parle-moi, katana en main.");
+                    + "Accroupis-toi et parle-moi, katana en main. Un cœur d'étoile dans l'autre main force le destin.");
             return InteractionResult.CONSUME;
         }
         if (player.getInventory().countItem(ModContent.METAL) < METAL
@@ -69,12 +73,18 @@ public class Forgeron extends PathfinderMob {
         if (KatanaItem.aRune(lame, "givre")) rendre(player, new ItemStack(ModContent.RUNE_GIVRE));
 
         int tirage = random.nextInt(100);
-        int rarete = tirage < 65 ? 0 : tirage < 93 ? 1 : 2;
+        // le cœur d'étoile tenu dans l'autre main : 35 / 50 / 15 au lieu de 65 / 28 / 7
+        boolean catalyse = player.getOffhandItem().is(ModContent.COEUR);
+        if (catalyse) player.getOffhandItem().shrink(1);
+        int commun = catalyse ? 35 : 65;
+        int rare = catalyse ? 50 : 28;
+        int rarete = tirage < commun ? 0 : tirage < commun + rare ? 1 : 2;
         int energie = KatanaItem.data(lame).getInt("energie");
         ItemStack neuve = new ItemStack(ModContent.KATANA);
         CustomData.update(DataComponents.CUSTOM_DATA, neuve, tag -> {
             tag.putInt("rarete", rarete);
             tag.putInt("energie", energie);
+            if (Quetes.trempe(player)) tag.putBoolean("trempe", true);
         });
         player.setItemInHand(InteractionHand.MAIN_HAND, neuve);
         level().playSound(null, blockPosition(), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, 1.0F, 1.0F);
