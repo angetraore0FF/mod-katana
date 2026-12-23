@@ -127,7 +127,8 @@ public class Modeles {
 
         @Override
         protected void scale(T entity, PoseStack pose, float partialTick) {
-            pose.scale(taille, taille, taille);
+            float largeur = entity instanceof Gardien ? 1.35F : 1.0F;
+            pose.scale(taille * largeur, taille, taille * largeur);
         }
     }
 }

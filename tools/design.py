@@ -138,7 +138,8 @@ def boite(img, u, v, l, h, p, couleur, grain=10):
     return u + p, v + p
 
 # Gardien : golem de roche noire fendu de violet
-ROC, ROC2, VIOLET, CLAIR = (48, 44, 62), (70, 64, 90), (165, 80, 235), (235, 190, 255)
+ROC, ROC2, VIOLET, CLAIR = (34, 58, 92), (52, 90, 122), (255, 120, 30), (255, 225, 90)
+OR, POURPRE, TURQUOISE = (232, 180, 50), (150, 30, 70), (40, 210, 200)
 g = Image.new("RGBA", (128, 128), T); lueur = Image.new("RGBA", (128, 128), T)
 def briller(x, y, c=VIOLET):
     g.putpixel((x, y), c + (255,)); lueur.putpixel((x, y), c + (255,))
@@ -152,27 +153,28 @@ for x, y in [(1, 0), (2, 1), (2, 2), (6, 0), (5, 1), (4, 7), (4, 8), (3, 9), (3,
 for u, v in [(40, 16), (0, 16)]:
     fx, fy = boite(g, u, v, 4, 12, 4, ROC)
     for x, y in [(1, 2), (2, 3), (2, 4), (1, 8), (1, 9), (2, 10)]: briller(fx + x, fy + y)
-boite(g, 0, 64, 2, 7, 2, (150, 140, 165))
+boite(g, 0, 64, 2, 7, 2, OR)
 for u, v, l, h, p in [(16, 64, 4, 4, 2), (32, 64, 2, 7, 2)]:
-    boite(g, u, v, l, h, p, VIOLET, 30)
+    boite(g, u, v, l, h, p, TURQUOISE, 30)
     lueur.paste(g.crop((u, v, u + 2 * (l + p), v + p + h)), (u, v))
 for u in (0, 32):
-    fx, fy = boite(g, u, 80, 7, 5, 6, ROC2)
+    fx, fy = boite(g, u, 80, 7, 5, 6, POURPRE)
+    for x in range(7): g.putpixel((fx + x, fy), OR + (255,))
     for x in range(1, 6): briller(fx + x, fy + 4)
 # pointes, mâchoire, poings, roche du dos, genoux et éclats en orbite
 def luire(u, v, l, h, p):
     zone = (u, v, u + 2 * (l + p), v + p + h)
     lueur.paste(g.crop(zone), (u, v))
-boite(g, 0, 92, 2, 4, 2, CLAIR, 20); luire(0, 92, 2, 4, 2)
+boite(g, 0, 92, 2, 4, 2, OR, 20); luire(0, 92, 2, 4, 2)
 jx, jy = boite(g, 12, 92, 8, 3, 2, ROC2)
 for x in range(0, 8, 2): briller(jx + x, jy, CLAIR)
 for u in (0, 24):
-    fx, fy = boite(g, u, 100, 6, 5, 6, ROC2, 16)
+    fx, fy = boite(g, u, 100, 6, 5, 6, POURPRE, 16)
     for x, y in [(1, 1), (2, 2), (2, 3), (4, 2), (4, 3), (5, 4)]: briller(fx + x, fy + y)
 boite(g, 48, 100, 10, 8, 3, ROC2, 16)
 for x, y in [(3, 1), (4, 2), (4, 3), (5, 4), (6, 5), (6, 6)]: briller(48 + 16 + x, 103 + y)
-boite(g, 96, 100, 5, 4, 2, ROC2, 16); briller(100, 103); briller(100, 104)
-boite(g, 80, 92, 2, 5, 2, VIOLET, 35); luire(80, 92, 2, 5, 2)
+boite(g, 96, 100, 5, 4, 2, OR, 16); briller(100, 103); briller(100, 104)
+boite(g, 80, 92, 2, 5, 2, TURQUOISE, 35); luire(80, 92, 2, 5, 2)
 g.save(A / "textures/entity/gardien.png"); lueur.save(A / "textures/entity/gardien_lueur.png")
 
 # Forgeron : tunique, tablier de cuir, barbe blanche et marteau

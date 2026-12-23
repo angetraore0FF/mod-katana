@@ -46,7 +46,7 @@ public class Gardien extends Monster {
     public static AttributeSupplier.Builder attributs() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 120)
-                .add(Attributes.ATTACK_DAMAGE, 8)
+                .add(Attributes.ATTACK_DAMAGE, 5)
                 .add(Attributes.ARMOR, 6)
                 .add(Attributes.MOVEMENT_SPEED, 0.27)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
@@ -90,8 +90,8 @@ public class Gardien extends Monster {
             challenger = joueur.getUUID();
             BlockPos sol = new BlockPos(origine.getX(), HAUTEUR_ARENE, origine.getZ());
             batirArene(monde, sol);
-            teleportTo(sol.getX() + 0.5, sol.getY() + 1, sol.getZ() - 7.5);
-            joueur.teleportTo(monde, sol.getX() + 0.5, sol.getY() + 1, sol.getZ() + 8.5, 180.0F, 0.0F);
+            teleportTo(sol.getX() + 0.5, sol.getY() + 1, sol.getZ() - 11.5);
+            joueur.teleportTo(monde, sol.getX() + 0.5, sol.getY() + 1, sol.getZ() + 12.5, 180.0F, 0.0F);
             setHealth(getMaxHealth());
             setTarget(joueur);
             joueur.sendSystemMessage(Component.literal("Le gardien t'entraîne dans son arène !"));
@@ -103,7 +103,7 @@ public class Gardien extends Monster {
     private void surveillerArene() {
         ServerPlayer joueur = adversaire();
         if (joueur == null || !joueur.isAlive() || joueur.level() != level()
-                || joueur.getY() < HAUTEUR_ARENE - 3 || joueur.distanceToSqr(this) > 40 * 40) {
+                || joueur.getY() < HAUTEUR_ARENE - 3 || joueur.distanceToSqr(this) > 64 * 64) {
             abandonner(joueur);
         } else if (getY() < HAUTEUR_ARENE - 3) {
             teleportTo(origine.getX() + 0.5, HAUTEUR_ARENE + 1, origine.getZ() + 0.5);
@@ -143,7 +143,7 @@ public class Gardien extends Monster {
     }
 
     private static void batirArene(ServerLevel monde, BlockPos centre) {
-        int rayon = 14;
+        int rayon = 24;
         for (int dx = -rayon - 1; dx <= rayon + 1; dx++) {
             for (int dz = -rayon - 1; dz <= rayon + 1; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
@@ -157,7 +157,7 @@ public class Gardien extends Monster {
                     }
                     continue;
                 }
-                boolean cercle = Math.abs(d - 5) < 0.6 || Math.abs(d - 11) < 0.6;
+                boolean cercle = Math.abs(d - 7) < 0.6 || Math.abs(d - 16) < 0.6;
                 monde.setBlockAndUpdate(centre.offset(dx, 0, dz), cercle
                         ? Blocks.CRYING_OBSIDIAN.defaultBlockState()
                         : Blocks.POLISHED_BLACKSTONE.defaultBlockState());
@@ -166,15 +166,38 @@ public class Gardien extends Monster {
                 }
             }
         }
-        for (int i = 0; i < 8; i++) {
-            double a = Math.PI * 2 * i / 8;
-            BlockPos pilier = centre.offset((int) Math.round(Math.cos(a) * 12), 0,
-                    (int) Math.round(Math.sin(a) * 12));
+        for (int i = 0; i < 4; i++) {
+            double a = Math.PI * 2 * i / 4;
+            BlockPos pilier = centre.offset((int) Math.round(Math.cos(a) * 14), 0,
+                    (int) Math.round(Math.sin(a) * 14));
             for (int dy = 1; dy <= 4; dy++) {
                 monde.setBlockAndUpdate(pilier.above(dy), Blocks.POLISHED_BASALT.defaultBlockState());
             }
             monde.setBlockAndUpdate(pilier.above(5), Blocks.SOUL_LANTERN.defaultBlockState());
         }
+        for (int sx : new int[] {-13, 13}) {
+            for (int sz : new int[] {-13, 13}) {
+                batirRefuge(monde, centre.offset(sx, 0, sz), Integer.signum(sz));
+            }
+        }
+    }
+
+    /** Abri pour souffler et manger : l'entrée est trop étroite et trop basse pour le gardien. */
+    private static void batirRefuge(ServerLevel monde, BlockPos centre, int cote) {
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                boolean mur = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                boolean porte = dx == 0 && dz == -2 * cote;
+                for (int dy = 1; dy <= 3; dy++) {
+                    if (mur && !(porte && dy <= 2)) {
+                        monde.setBlockAndUpdate(centre.offset(dx, dy, dz),
+                                Blocks.DEEPSLATE_TILES.defaultBlockState());
+                    }
+                }
+                monde.setBlockAndUpdate(centre.offset(dx, 4, dz), Blocks.DEEPSLATE_TILES.defaultBlockState());
+            }
+        }
+        monde.setBlockAndUpdate(centre, Blocks.SHROOMLIGHT.defaultBlockState());
     }
 
     @Override
@@ -196,7 +219,7 @@ public class Gardien extends Monster {
         ServerLivingEntityEvents.ALLOW_DEATH.register((victime, source, montant) -> {
             if (!(victime instanceof ServerPlayer joueur)) return true;
             for (Gardien gardien : joueur.level().getEntitiesOfClass(Gardien.class,
-                    joueur.getBoundingBox().inflate(40), g -> g.combat(joueur))) {
+                    joueur.getBoundingBox().inflate(64), g -> g.combat(joueur))) {
                 joueur.setHealth(6.0F);
                 joueur.clearFire();
                 gardien.abandonner(joueur);
