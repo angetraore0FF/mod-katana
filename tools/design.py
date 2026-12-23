@@ -94,6 +94,38 @@ for nom, aiguille, fond, lumiere in [("boussole_stellaire", (255, 210, 60), (35,
     principal["overrides"] = overrides
     ecrire(A / f"models/item/{nom}.json", principal)
 
+# --- Médaillon du Lion 32x32, animé : la gemme et l'éclair pulsent ---
+def medaillon(phase):
+    img = Image.new("RGBA", (32, 32), T); d = ImageDraw.Draw(img)
+    pulse = (1 - math.cos(phase * math.tau)) / 2
+    # chaîne et anneau
+    for x, y in [(8, 0), (10, 2), (12, 4), (23, 0), (21, 2), (19, 4)]:
+        d.ellipse([x - 1, y, x + 1, y + 2], outline=(200, 208, 228, 255))
+    d.ellipse([13, 4, 18, 9], outline=(240, 190, 70, 255), width=2)
+    # crinière en rayons d'or
+    for i in range(12):
+        a = i * math.tau / 12
+        pointe = (15.5 + math.sin(a) * 12.5, 19 - math.cos(a) * 12.5)
+        base = [(15.5 + math.sin(a + k) * 8, 19 - math.cos(a + k) * 8) for k in (-0.3, 0.3)]
+        d.polygon([pointe] + base, fill=(245, 185, 55, 255) if i % 2 else (190, 125, 35, 255))
+    d.ellipse([6, 10, 25, 28], fill=(215, 222, 240, 255), outline=(90, 95, 130, 255))
+    d.ellipse([8, 12, 23, 26], fill=(20, 32, 85, 255), outline=(245, 185, 55, 255))
+    # gemme et éclair
+    bleu = (int(70 + 120 * pulse), int(170 + 80 * pulse), 255, 255)
+    d.polygon([(17, 13), (11, 20), (15, 20), (13, 26), (21, 17), (16, 17), (19, 13)], fill=bleu,
+              outline=(30, 90, 200, 255))
+    d.line([(17, 14), (13, 19)], fill=(255, 255, 255, 255))
+    if pulse > 0.6:
+        for p in [(4, 13), (27, 24), (26, 11), (5, 27)]:
+            d.point(p, fill=(150, 220, 255, 255))
+    return img
+
+bande = Image.new("RGBA", (32, 32 * 8), T)
+for i in range(8):
+    bande.paste(medaillon(i / 8), (0, 32 * i))
+bande.save(A / "textures/item/medaillon_lion.png")
+ecrire(A / "textures/item/medaillon_lion.png.mcmeta", {"animation": {"frametime": 4, "interpolate": True}})
+
 # --- Personnages 128x128 ---
 def boite(img, u, v, l, h, p, couleur, grain=10):
     """Peint les six faces d'un cube ; renvoie le coin de la face avant."""

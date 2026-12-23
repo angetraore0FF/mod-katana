@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -25,6 +27,7 @@ import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /** Les quatre techniques du Lion. La touche lance ; accroupi, elle change de niveau. */
 public record Technique() implements CustomPacketPayload {
@@ -34,6 +37,8 @@ public record Technique() implements CustomPacketPayload {
 
     public static final String[] NOMS = {"Griffe d'orage", "Rugissement du tonnerre", "Bond fulgurant", "Couronne de tempête"};
     public static final int[] COUTS = {5, 20, 50, 80};
+    private static final DustParticleOptions ETINCELLE =
+            new DustParticleOptions(new Vector3f(0.2F, 0.6F, 1.0F), 1.2F);
     private static final int[] RECHARGES = {20, 100, 200, 1200};
 
     @Override
@@ -98,7 +103,7 @@ public record Technique() implements CustomPacketPayload {
         }
         Vec3 devant = joueur.getEyePosition().add(regard.scale(2));
         particules(joueur, ParticleTypes.SWEEP_ATTACK, devant, 3, 0.5);
-        particules(joueur, ParticleTypes.ELECTRIC_SPARK, devant, 40, 0.5);
+        particules(joueur, ETINCELLE, devant, 40, 0.5);
         son(joueur, SoundEvents.PLAYER_ATTACK_SWEEP, 1.3F);
     }
 
@@ -110,7 +115,7 @@ public record Technique() implements CustomPacketPayload {
             etourdir(cible, 40);
         }
         joueur.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, 0));
-        particules(joueur, ParticleTypes.ELECTRIC_SPARK, joueur.position().add(0, 1, 0), 250, 2.5);
+        particules(joueur, ETINCELLE, joueur.position().add(0, 1, 0), 250, 2.5);
         son(joueur, SoundEvents.LIGHTNING_BOLT_THUNDER, 1.4F);
         son(joueur, SoundEvents.RAVAGER_ROAR, 1.2F);
     }
@@ -127,7 +132,7 @@ public record Technique() implements CustomPacketPayload {
             eclair(joueur, cible.position());
         }
         for (int i = 1; i <= 9; i++) {
-            particules(joueur, ParticleTypes.ELECTRIC_SPARK,
+            particules(joueur, ETINCELLE,
                     joueur.position().add(plat.scale(i)).add(0, 0.5, 0), 20, 0.3);
         }
         joueur.push(plat.x * 1.8, 0.45, plat.z * 1.8);
@@ -151,7 +156,7 @@ public record Technique() implements CustomPacketPayload {
         for (int anneau = 2; anneau <= 10; anneau += 2) {
             for (int i = 0; i < anneau * 8; i++) {
                 double a = Math.PI * 2 * i / (anneau * 8);
-                particules(joueur, ParticleTypes.ELECTRIC_SPARK,
+                particules(joueur, ETINCELLE,
                         centre.add(Math.cos(a) * anneau, 0, Math.sin(a) * anneau), 1, 0.05);
             }
         }
@@ -184,7 +189,7 @@ public record Technique() implements CustomPacketPayload {
                 && !(e instanceof TamableAnimal animal && animal.isTame()) && filtre.test(e));
     }
 
-    private static void particules(ServerPlayer joueur, net.minecraft.core.particles.SimpleParticleType type,
+    private static void particules(ServerPlayer joueur, ParticleOptions type,
             Vec3 pos, int nombre, double etendue) {
         ServerLevel monde = joueur.serverLevel();
         monde.sendParticles(type, pos.x, pos.y, pos.z, nombre, etendue, etendue * 0.4, etendue, 0.02);
