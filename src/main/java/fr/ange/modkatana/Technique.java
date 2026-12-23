@@ -16,7 +16,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.npc.AbstractVillager;
@@ -30,7 +32,7 @@ public record Technique() implements CustomPacketPayload {
     public static final Type<Technique> TYPE = new Type<>(ModKatana.id("technique"));
     public static final StreamCodec<RegistryFriendlyByteBuf, Technique> CODEC = StreamCodec.unit(INSTANCE);
 
-    public static final String[] NOMS = {"Griffe de braise", "Rugissement", "Bond du fauve", "Couronne solaire"};
+    public static final String[] NOMS = {"Griffe d'orage", "Rugissement du tonnerre", "Bond fulgurant", "Couronne de tempête"};
     public static final int[] COUTS = {5, 20, 50, 80};
     private static final int[] RECHARGES = {20, 100, 200, 1200};
 
@@ -92,11 +94,11 @@ public record Technique() implements CustomPacketPayload {
         for (LivingEntity cible : cibles(joueur, joueur.getBoundingBox().inflate(4),
                 e -> e.position().subtract(joueur.position()).normalize().dot(regard) > 0.4)) {
             cible.hurt(joueur.damageSources().playerAttack(joueur), degats);
-            cible.igniteForSeconds(2);
+            etourdir(cible, 20);
         }
         Vec3 devant = joueur.getEyePosition().add(regard.scale(2));
         particules(joueur, ParticleTypes.SWEEP_ATTACK, devant, 3, 0.5);
-        particules(joueur, ParticleTypes.FLAME, devant, 25, 0.5);
+        particules(joueur, ParticleTypes.ELECTRIC_SPARK, devant, 40, 0.5);
         son(joueur, SoundEvents.PLAYER_ATTACK_SWEEP, 1.3F);
     }
 
@@ -105,9 +107,11 @@ public record Technique() implements CustomPacketPayload {
         for (LivingEntity cible : cibles(joueur, joueur.getBoundingBox().inflate(6), e -> true)) {
             cible.hurt(joueur.damageSources().playerAttack(joueur), degats);
             cible.knockback(1.6, joueur.getX() - cible.getX(), joueur.getZ() - cible.getZ());
+            etourdir(cible, 40);
         }
         joueur.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, 0));
-        particules(joueur, ParticleTypes.FLAME, joueur.position().add(0, 1, 0), 150, 2.5);
+        particules(joueur, ParticleTypes.ELECTRIC_SPARK, joueur.position().add(0, 1, 0), 250, 2.5);
+        son(joueur, SoundEvents.LIGHTNING_BOLT_THUNDER, 1.4F);
         son(joueur, SoundEvents.RAVAGER_ROAR, 1.2F);
     }
 
@@ -119,38 +123,58 @@ public record Technique() implements CustomPacketPayload {
         for (LivingEntity cible : cibles(joueur, couloir, e -> true)) {
             cible.hurt(joueur.damageSources().playerAttack(joueur), degats);
             cible.knockback(1.0, -plat.x, -plat.z);
+            etourdir(cible, 60);
+            eclair(joueur, cible.position());
         }
         for (int i = 1; i <= 9; i++) {
-            particules(joueur, ParticleTypes.LAVA, joueur.position().add(plat.scale(i)).add(0, 0.5, 0), 4, 0.3);
+            particules(joueur, ParticleTypes.ELECTRIC_SPARK,
+                    joueur.position().add(plat.scale(i)).add(0, 0.5, 0), 20, 0.3);
         }
         joueur.push(plat.x * 1.8, 0.45, plat.z * 1.8);
         joueur.hurtMarked = true;
         // amortit la retombée
         joueur.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false));
-        son(joueur, SoundEvents.BLAZE_SHOOT, 0.7F);
+        son(joueur, SoundEvents.LIGHTNING_BOLT_IMPACT, 1.2F);
     }
 
-    /** Arcane de l'armure : un soleil explose autour du chevalier. */
+    /** Arcane de l'armure : la tempête s'abat autour du chevalier. */
     private static void couronne(ServerPlayer joueur, float degats) {
         for (LivingEntity cible : cibles(joueur, joueur.getBoundingBox().inflate(10), e -> true)) {
             cible.hurt(joueur.damageSources().playerAttack(joueur), degats);
-            cible.igniteForSeconds(8);
+            etourdir(cible, 100);
+            eclair(joueur, cible.position());
             cible.push(0, 0.9, 0);
             cible.hurtMarked = true;
         }
         joueur.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1));
-        joueur.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
         Vec3 centre = joueur.position().add(0, 1, 0);
         for (int anneau = 2; anneau <= 10; anneau += 2) {
             for (int i = 0; i < anneau * 8; i++) {
                 double a = Math.PI * 2 * i / (anneau * 8);
-                particules(joueur, ParticleTypes.FLAME,
+                particules(joueur, ParticleTypes.ELECTRIC_SPARK,
                         centre.add(Math.cos(a) * anneau, 0, Math.sin(a) * anneau), 1, 0.05);
             }
         }
         particules(joueur, ParticleTypes.EXPLOSION_EMITTER, centre, 2, 1.0);
         particules(joueur, ParticleTypes.END_ROD, centre.add(0, 3, 0), 120, 1.0);
+        for (int i = 0; i < 6; i++) {
+            double a = Math.PI * 2 * i / 6;
+            eclair(joueur, joueur.position().add(Math.cos(a) * 6, 0, Math.sin(a) * 6));
+        }
         son(joueur, SoundEvents.ENDER_DRAGON_GROWL, 1.4F);
+    }
+
+    private static void etourdir(LivingEntity cible, int duree) {
+        cible.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duree, 3));
+    }
+
+    /** Éclair décoratif : ni feu ni dégâts, les coups sont comptés à part. */
+    private static void eclair(ServerPlayer joueur, Vec3 pos) {
+        LightningBolt foudre = EntityType.LIGHTNING_BOLT.create(joueur.serverLevel());
+        if (foudre == null) return;
+        foudre.moveTo(pos.x, pos.y, pos.z);
+        foudre.setVisualOnly(true);
+        joueur.serverLevel().addFreshEntity(foudre);
     }
 
     /** Épargne les joueurs, les villageois et les animaux apprivoisés. */
