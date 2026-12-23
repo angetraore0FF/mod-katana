@@ -7,7 +7,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -22,7 +21,7 @@ public class Coffret extends SavedData {
 
     private static Coffret de(ServerPlayer joueur) {
         Factory<Coffret> fabrique = new Factory<>(() -> new Coffret(new CompoundTag()),
-                (tag, registres) -> new Coffret(tag.getCompound("gardes").copy()), DataFixTypes.LEVEL);
+                (tag, registres) -> new Coffret(tag.getCompound("gardes").copy()), null);
         return joueur.getServer().overworld().getDataStorage().computeIfAbsent(fabrique, "modkatana_coffret");
     }
 
