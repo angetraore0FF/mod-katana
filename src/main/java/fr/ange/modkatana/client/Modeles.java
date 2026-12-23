@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -31,7 +32,7 @@ public class Modeles {
         EntityModelLayerRegistry.registerModelLayer(GARDIEN, Modeles::gardien);
         EntityModelLayerRegistry.registerModelLayer(FORGERON, Modeles::forgeron);
         EntityRendererRegistry.register(ModContent.GARDIEN,
-                context -> new Humain<Gardien>(context, GARDIEN, "gardien", 1.5F, true));
+                context -> new Humain<Gardien>(context, GARDIEN, "gardien", 1.75F, true));
         EntityRendererRegistry.register(ModContent.FORGERON,
                 context -> new Humain<Forgeron>(context, FORGERON, "forgeron", 1.0F, false));
     }
@@ -53,6 +54,23 @@ public class Modeles {
         boite(corps, "cristal_2", 32, 64, -1, -6, -1, 2, 7, 2, PartPose.offsetAndRotation(2, 4, 3, -0.7F, 0, 0.35F));
         boite(racine.getChild("right_arm"), "epaule", 0, 80, -5, -4, -3, 7, 5, 6, PartPose.ZERO);
         boite(racine.getChild("left_arm"), "epaule", 32, 80, -2, -4, -3, 7, 5, 6, PartPose.ZERO);
+        boite(tete, "pointe_droite", 0, 92, -1, -4, -1, 2, 4, 2, PartPose.offsetAndRotation(-7.7F, -11.5F, 0, 0, 0, 0.25F));
+        boite(tete, "pointe_gauche", 0, 92, -1, -4, -1, 2, 4, 2, PartPose.offsetAndRotation(7.7F, -11.5F, 0, 0, 0, -0.25F));
+        boite(tete, "machoire", 12, 92, -4, 0, -1, 8, 3, 2, PartPose.offsetAndRotation(0, -1, -4, 0.25F, 0, 0));
+        boite(tete, "couronne", 32, 64, -1, -5, -1, 2, 7, 2, PartPose.offsetAndRotation(0, -8, 1, -0.3F, 0, 0));
+        boite(corps, "roche_dos", 48, 100, -5, 0, 0, 10, 8, 3, PartPose.offset(0, 0, 1.5F));
+        boite(racine.getChild("right_arm"), "poing", 0, 100, -4, 6, -3, 6, 5, 6, PartPose.ZERO);
+        boite(racine.getChild("left_arm"), "poing", 24, 100, -2, 6, -3, 6, 5, 6, PartPose.ZERO);
+        boite(racine.getChild("right_leg"), "genou", 96, 100, -2.5F, 4, -3, 5, 4, 2, PartPose.ZERO);
+        boite(racine.getChild("left_leg"), "genou", 96, 100, -2.5F, 4, -3, 5, 4, 2, PartPose.ZERO);
+        // trois éclats qui tournent autour de lui
+        PartDefinition orbite = corps.addOrReplaceChild("orbite", CubeListBuilder.create(), PartPose.offset(0, 3, 0));
+        for (int i = 0; i < 3; i++) {
+            float a = (float) (Math.PI * 2 * i / 3);
+            boite(orbite, "eclat_" + i, 80, 92, -1, -2.5F, -1, 2, 5, 2,
+                    PartPose.offsetAndRotation((float) Math.cos(a) * 12, i * 2 - 2, (float) Math.sin(a) * 12,
+                            0.3F, a, 0.3F));
+        }
         return LayerDefinition.create(maille, 128, 128);
     }
 
@@ -69,13 +87,26 @@ public class Modeles {
         return LayerDefinition.create(maille, 128, 128);
     }
 
+    /** Fait tourner la pièce « orbite » quand le modèle en a une. */
+    private static class Anime<T extends Mob> extends HumanoidModel<T> {
+        Anime(ModelPart racine) {
+            super(racine);
+        }
+
+        @Override
+        public void setupAnim(T entite, float balancement, float amplitude, float age, float lacet, float tangage) {
+            super.setupAnim(entite, balancement, amplitude, age, lacet, tangage);
+            if (body.hasChild("orbite")) body.getChild("orbite").yRot = age * 0.06F;
+        }
+    }
+
     private static class Humain<T extends Mob> extends HumanoidMobRenderer<T, HumanoidModel<T>> {
         private final ResourceLocation texture;
         private final float taille;
 
         Humain(EntityRendererProvider.Context context, ModelLayerLocation forme, String nom,
                 float taille, boolean lueur) {
-            super(context, new HumanoidModel<>(context.bakeLayer(forme)), 0.5F * taille);
+            super(context, new Anime<>(context.bakeLayer(forme)), 0.5F * taille);
             this.texture = ModKatana.id("textures/entity/" + nom + ".png");
             this.taille = taille;
             if (lueur) {

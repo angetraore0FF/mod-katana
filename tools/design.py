@@ -159,6 +159,20 @@ for u, v, l, h, p in [(16, 64, 4, 4, 2), (32, 64, 2, 7, 2)]:
 for u in (0, 32):
     fx, fy = boite(g, u, 80, 7, 5, 6, ROC2)
     for x in range(1, 6): briller(fx + x, fy + 4)
+# pointes, mâchoire, poings, roche du dos, genoux et éclats en orbite
+def luire(u, v, l, h, p):
+    zone = (u, v, u + 2 * (l + p), v + p + h)
+    lueur.paste(g.crop(zone), (u, v))
+boite(g, 0, 92, 2, 4, 2, CLAIR, 20); luire(0, 92, 2, 4, 2)
+jx, jy = boite(g, 12, 92, 8, 3, 2, ROC2)
+for x in range(0, 8, 2): briller(jx + x, jy, CLAIR)
+for u in (0, 24):
+    fx, fy = boite(g, u, 100, 6, 5, 6, ROC2, 16)
+    for x, y in [(1, 1), (2, 2), (2, 3), (4, 2), (4, 3), (5, 4)]: briller(fx + x, fy + y)
+boite(g, 48, 100, 10, 8, 3, ROC2, 16)
+for x, y in [(3, 1), (4, 2), (4, 3), (5, 4), (6, 5), (6, 6)]: briller(48 + 16 + x, 103 + y)
+boite(g, 96, 100, 5, 4, 2, ROC2, 16); briller(100, 103); briller(100, 104)
+boite(g, 80, 92, 2, 5, 2, VIOLET, 35); luire(80, 92, 2, 5, 2)
 g.save(A / "textures/entity/gardien.png"); lueur.save(A / "textures/entity/gardien_lueur.png")
 
 # Forgeron : tunique, tablier de cuir, barbe blanche et marteau

@@ -19,5 +19,6 @@ public class ModKatana implements ModInitializer {
         Transformation.register();
         Energies.register();
         Cratere.register();
+        Gardien.register();
     }
 }

@@ -78,7 +78,7 @@ public class ModContent {
         FORGERON = Registry.register(BuiltInRegistries.ENTITY_TYPE, ModKatana.id("forgeron"),
                 EntityType.Builder.of(Forgeron::new, MobCategory.MISC).sized(0.6F, 1.95F).build("forgeron"));
         GARDIEN = Registry.register(BuiltInRegistries.ENTITY_TYPE, ModKatana.id("gardien"),
-                EntityType.Builder.of(Gardien::new, MobCategory.MONSTER).sized(0.9F, 2.9F).build("gardien"));
+                EntityType.Builder.of(Gardien::new, MobCategory.MONSTER).sized(1.1F, 3.4F).build("gardien"));
         FabricDefaultAttributeRegistry.register(FORGERON, Forgeron.attributs());
         FabricDefaultAttributeRegistry.register(GARDIEN, Gardien.attributs());
 
